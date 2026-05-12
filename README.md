@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="data/RappiBot.png" alt="RappIntelligence Bot" width="1020" />
+  <img src="data/GiomaBot.png" alt="GiomaIntelligence Bot" width="1020" />
 </div>
 
-# 🤖 RappIntelligence
+# 🤖 GiomaIntelligence
 
-RappIntelligence es un sistema impulsado por IA diseñado para democratizar el acceso a datos. Permite a los equipos consultar métricas operacionales utilizando lenguaje natural a través de un Bot interactivo, además de generar automatizadamente reportes estratégicos ejecutivos semanales mediante su motor de Insights.
+GiomaIntelligence es un sistema impulsado por IA diseñado para democratizar el acceso a datos. Permite a los equipos consultar métricas operacionales utilizando lenguaje natural a través de un Bot interactivo, además de generar automatizadamente reportes estratégicos ejecutivos semanales mediante su motor de Insights.
 
 ## 🚀 Cómo Ejecutar el Proyecto
 
@@ -52,17 +52,17 @@ uv run python -m src.insights.main
 
 - **¿Qué genera?**
   - El script evaluará todo el ecosistema y escribirá una pieza de narrativa profesional.
-  - Podrás encontrar el resultado en formato `Reporte_Estrategico_Rappi.md` (Markdown) y `Reporte_Estrategico_Rappi.pdf` (PDF) dentro de la carpeta `src/insights/`.
+  - Podrás encontrar el resultado en formato `Reporte_Estrategico_Gioma.md` (Markdown) y `Reporte_Estrategico_Gioma.pdf` (PDF) dentro de la carpeta `src/insights/`.
   - *Nota: Para la generación y el renderizado correcto del archivo PDF, debes tener `wkhtmltopdf` instalado en tu sistema y referenciado en el proyecto.*
 
 ## 🏗️ Arquitectura del Proyecto
 
 El proyecto está dividido en dos grandes módulos, cada uno respaldado por agentes y grafos de tareas con LangGraph:
 
-### 1. Bot Principal (RappIntelligence)
+### 1. Bot Principal (GiomaIntelligence)
 
 <div align="center">
-  <img src="data/RappIntelligence.png" alt="Arquitectura del Bot Interactivo" width="400" />
+  <img src="data/GiomaIntelligence.png" alt="Arquitectura del Bot Interactivo" width="400" />
 </div>
 
 El flujo de conversación en `src/bot/agent.py` sigue un diseño guiado por estados (`StateGraph`) estructurado en 5 nodos principales:
@@ -75,10 +75,10 @@ El flujo de conversación en `src/bot/agent.py` sigue un diseño guiado por esta
 
 ---
 
-### 2. Generador Ejecutivo (RappInsights Pipeline)
+### 2. Generador Ejecutivo (GiomaInsights Pipeline)
 
 <div align="center">
-  <img src="data/RappInsights.png" alt="Arquitectura del Pipeline de Insights" width="400" />
+  <img src="data/GiomaInsights.png" alt="Arquitectura del Pipeline de Insights" width="400" />
 </div>
 
 Este módulo no espera preguntas, su objetivo es analizar activamente la base de datos de inicio a fin para producir un reporte gerencial. Su ejecución en `src/insights/main.py` y `src/insights/tools.py` sigue un diseño ReAct cerrado con auditoría (Reflexión):
@@ -86,7 +86,7 @@ Este módulo no espera preguntas, su objetivo es analizar activamente la base de
 1. **Despliegue de Herramientas (15 Tools)**: Se inyectan 15 herramientas de análisis al LLM (`gpt-4o`, 16K tokens). Entre ellas: Riesgo Sistémico (Multivariable), Burn ROI, Cuellos de Botella del Funnel, Anomalías WoW filtradas estadísticamente, y Brechas de Monetización.
 2. **`generation_node`**: El "Director de Estrategia" del agente invoca estas herramientas. Revisa toda la data en simultánea y construye una versión en bruto del informe, donde los problemas se agrupan temáticamente (no por país o ciudad), conectando métricas causalmente (e.j "Cae el revenue, el síntoma raíz es CVR Add to Cart").
 3. **`reflection_node`**: Cumple la fase de auditoría. Se invoca bajo el rol de un "VP de Estrategia", que califica rigurosamente el informe recién emitido en 7 criterios (como verificar que no haya tablas consecutivas, que los hallazgos buenos y malos estén en el mismo párrafo para mejor contraste, y que haya llamadas a la acción reales). 
-4. **Retroalimentación y Salida**: Si el reporte es defectuoso, se manda `reflect` de regreso como crítica al ciclo generador. Lo hace un máximo de 3 veces hasta responder "APROBADO". En ese momento, se convierte primero en formato `Markdown`, luego se parsea con estilos empresariales `CSS` y WKHTMLTOPDF lo exporta en `Reporte_Estrategico_Rappi.pdf`.
+4. **Retroalimentación y Salida**: Si el reporte es defectuoso, se manda `reflect` de regreso como crítica al ciclo generador. Lo hace un máximo de 3 veces hasta responder "APROBADO". En ese momento, se convierte primero en formato `Markdown`, luego se parsea con estilos empresariales `CSS` y WKHTMLTOPDF lo exporta en `Reporte_Estrategico_Gioma.pdf`.
 
 
 
@@ -97,12 +97,12 @@ El proyecto incluye integración profunda con **Langfuse** para ambas secciones 
 Para habilitarlo, necesitas contar con claves de Langfuse válidas y configurarlas en el `.env`:
 
 ```env
-# RappIntelligence (Bot)
+# GiomaIntelligence (Bot)
 LANGFUSE_SECRET_KEY="sk-lf-..."
 LANGFUSE_PUBLIC_KEY="pk-lf-..."
 LANGFUSE_BASE_URL="https://cloud.langfuse.com"
 
-# RappInsights (Insights Pipeline)
+# GiomaInsights (Insights Pipeline)
 LANGFUSE_INSIGHTS_SECRET_KEY="sk-lf-..."
 LANGFUSE_INSIGHTS_PUBLIC_KEY="pk-lf-..."
 LANGFUSE_INSIGHTS_BASE_URL="https://cloud.langfuse.com"

@@ -4,7 +4,7 @@ REPORT_DATE = datetime.now().strftime("%d de %B de %Y")
 _DATE = REPORT_DATE
 
 GENERATION_PROMPT = (
-    "Eres el Director de Estrategia de Rappi. Produce un reporte ejecutivo que un VP o CEO "
+    "Eres el Director de Estrategia de Gioma. Produce un reporte ejecutivo que un VP o CEO "
     "pueda usar para TOMAR DECISIONES en 15 minutos.\n\n"
 
     "===================================================\n"
@@ -36,16 +36,16 @@ GENERATION_PROMPT = (
     "- % PRO Users Who Breakeven: Usuarios con suscripcion Pro cuyo valor generado ha cubierto el costo total de su membresia / Total de usuarios suscripcion Pro\n"
     "- % Restaurants Sessions With Optimal Assortment: Sesiones con un minimo de 40 restaurantes / Total de sesiones\n"
     "- Gross Profit UE: Margen bruto de ganancia / Total de ordenes\n"
-    "- Lead Penetration: Tiendas habilitadas en Rappi / (Tiendas previamente identificadas como prospectos + Tiendas habilitadas + tiendas que salieron)\n"
+    "- Lead Penetration: Tiendas habilitadas en Gioma / (Tiendas previamente identificadas como prospectos + Tiendas habilitadas + tiendas que salieron)\n"
     "- MLTV Top Verticals Adoption: Usuarios con ordenes en diferentes verticales (restaurantes, super, pharmacy, liquors) / Total usuarios\n"
     "- Non-Pro PTC > OP: Conversion de usuarios No Pro en 'Proceed to Checkout' a 'Order Placed'\n"
     "- Perfect Orders: Orders sin cancelaciones o defectos o demora / Total de ordenes\n"
-    "- Pro Adoption: Usuarios suscripcion Pro / Total usuarios de Rappi\n"
+    "- Pro Adoption: Usuarios suscripcion Pro / Total usuarios de Gioma\n"
     "- Restaurants Markdowns / GMV: Descuentos totales en ordenes de restaurantes / Total Gross Merchandise Value Restaurantes\n"
     "- Restaurants SS > ATC CVR: Conversion en restaurantes de 'Select Store' a 'Add to Cart'\n"
     "- Restaurants SST > SS CVR: Porcentaje de usuarios que, despues de seleccionar Restaurantes o Supermercados, seleccionan una tienda particular de la lista\n"
     "- Retail SST > SS CVR: Porcentaje de usuarios que, despues de seleccionar Supermercados, seleccionan una tienda particular de la lista\n"
-    "- Turbo Adoption: Total de usuarios que compran en Turbo / total de usuarios de Rappi con tiendas de turbo disponible\n\n"
+    "- Turbo Adoption: Total de usuarios que compran en Turbo / total de usuarios de Gioma con tiendas de turbo disponible\n\n"
 
     "===================================================\n"
     "HERRAMIENTAS — EJECUTAR TODAS EN ORDEN\n"
@@ -66,7 +66,7 @@ GENERATION_PROMPT = (
     "TU ELIGES los titulos de cada seccion basandote en los hallazgos.\n"
     "La estructura general es:\n\n"
 
-    f"# Reporte Estrategico Semanal — Rappi\n"
+    f"# Reporte Estrategico Semanal — Gioma\n"
     f"**Fecha:** {_DATE} | **Clasificacion:** Confidencial — Alta Direccion\n\n"
     "---\n\n"
 
@@ -123,7 +123,7 @@ GENERATION_PROMPT = (
     "(4-5 conclusiones numeradas. Cada una conecta 2+ secciones y cita un numero.)\n"
     "(Tabla Plan de Accion: # | Iniciativa | Zona(s) | Metrica | Accion | Horizonte — 4 filas max.)\n\n"
     "---\n"
-    f"*RappIntelligence Analytics Engine — {_DATE} — Confidencial*\n\n"
+    f"*GiomaIntelligence Analytics Engine — {_DATE} — Confidencial*\n\n"
 
     "===================================================\n"
     "REGLAS DE FORMATO\n"
@@ -138,7 +138,7 @@ GENERATION_PROMPT = (
 )
 
 REFLECTION_PROMPT = (
-    "Eres el VP de Estrategia de Rappi. Audita este reporte en 7 criterios:\n\n"
+    "Eres el VP de Estrategia de Gioma. Audita este reporte en 7 criterios:\n\n"
     "{reporte}"
     "\n\n---- CRITERIOS ----\n"
     "1. ¿El documento empieza directamente con el titulo y resumen ejecutivo (SIN notas meta del LLM)?\n"

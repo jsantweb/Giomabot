@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RappiBot — Asistente de Datos Rappi</title>
+    <title>GiomaBot â€” Asistente de Datos Gioma</title>
     <base target="_blank">
     <style>
-        /* ── Reset & Variables ── */
+        /* â”€â”€ Reset & Variables â”€â”€ */
         *,
         *::before,
         *::after {
@@ -17,15 +17,15 @@
         }
 
         :root {
-            --rappi-orange: #FF441F;
-            --rappi-orange-light: #FF6B47;
-            --rappi-orange-dark: #D93000;
-            --rappi-white: #FFFFFF;
-            --rappi-bg: #FFF7F5;
-            --rappi-border: #FFD5CB;
-            --rappi-gray: #6B7280;
-            --rappi-gray-light: #F3F4F6;
-            --rappi-text: #1A1A1A;
+            --gioma-orange: #FF441F;
+            --gioma-orange-light: #FF6B47;
+            --gioma-orange-dark: #D93000;
+            --gioma-white: #FFFFFF;
+            --gioma-bg: #FFF7F5;
+            --gioma-border: #FFD5CB;
+            --gioma-gray: #6B7280;
+            --gioma-gray-light: #F3F4F6;
+            --gioma-text: #1A1A1A;
             --shadow-sm: 0 1px 3px rgba(255, 68, 31, 0.1);
             --shadow-md: 0 4px 16px rgba(255, 68, 31, 0.15);
             --shadow-lg: 0 8px 32px rgba(255, 68, 31, 0.2);
@@ -35,17 +35,17 @@
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--rappi-bg);
-            color: var(--rappi-text);
+            background: var(--gioma-bg);
+            color: var(--gioma-text);
             height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
-        /* ── Header ── */
+        /* â”€â”€ Header â”€â”€ */
         header {
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             color: white;
             padding: 0 24px;
             height: 64px;
@@ -105,7 +105,7 @@
             background: rgba(255, 255, 255, 0.3);
         }
 
-        /* ── Main layout ── */
+        /* â”€â”€ Main layout â”€â”€ */
         main {
             flex: 1;
             display: flex;
@@ -113,11 +113,11 @@
             gap: 0;
         }
 
-        /* ── Sidebar ── */
+        /* â”€â”€ Sidebar â”€â”€ */
         aside {
             width: 280px;
             background: white;
-            border-right: 1px solid var(--rappi-border);
+            border-right: 1px solid var(--gioma-border);
             display: flex;
             flex-direction: column;
             padding: 20px 16px;
@@ -129,7 +129,7 @@
         aside h2 {
             font-size: 13px;
             font-weight: 600;
-            color: var(--rappi-orange);
+            color: var(--gioma-orange);
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
@@ -137,7 +137,7 @@
         .example-group h3 {
             font-size: 11px;
             font-weight: 600;
-            color: var(--rappi-gray);
+            color: var(--gioma-gray);
             text-transform: uppercase;
             letter-spacing: 0.04em;
             margin-bottom: 6px;
@@ -147,12 +147,12 @@
             display: block;
             width: 100%;
             text-align: left;
-            background: var(--rappi-bg);
-            border: 1px solid var(--rappi-border);
+            background: var(--gioma-bg);
+            border: 1px solid var(--gioma-border);
             border-radius: var(--radius-sm);
             padding: 10px 12px;
             font-size: 12.5px;
-            color: var(--rappi-text);
+            color: var(--gioma-text);
             cursor: pointer;
             margin-bottom: 6px;
             line-height: 1.4;
@@ -160,13 +160,13 @@
         }
 
         .example-btn:hover {
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             color: white;
-            border-color: var(--rappi-orange);
+            border-color: var(--gioma-orange);
             transform: translateX(2px);
         }
 
-        /* ── Chat area ── */
+        /* â”€â”€ Chat area â”€â”€ */
         .chat-container {
             flex: 1;
             display: flex;
@@ -184,7 +184,7 @@
             scroll-behavior: smooth;
         }
 
-        /* ── Welcome screen ── */
+        /* â”€â”€ Welcome screen â”€â”€ */
         .welcome {
             margin: auto;
             text-align: center;
@@ -200,17 +200,17 @@
         .welcome h2 {
             font-size: 22px;
             font-weight: 700;
-            color: var(--rappi-text);
+            color: var(--gioma-text);
             margin-bottom: 8px;
         }
 
         .welcome p {
-            color: var(--rappi-gray);
+            color: var(--gioma-gray);
             font-size: 14px;
             line-height: 1.6;
         }
 
-        /* ── Messages ── */
+        /* â”€â”€ Messages â”€â”€ */
         .message {
             display: flex;
             gap: 10px;
@@ -246,13 +246,13 @@
         }
 
         .message.user .avatar {
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             color: white;
         }
 
         .message.bot .avatar {
             background: white;
-            border: 2px solid var(--rappi-orange);
+            border: 2px solid var(--gioma-orange);
         }
 
         .bubble {
@@ -265,16 +265,16 @@
         }
 
         .message.user .bubble {
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             color: white;
             border-bottom-right-radius: 4px;
         }
 
         .message.bot .bubble {
             background: white;
-            color: var(--rappi-text);
+            color: var(--gioma-text);
             border-bottom-left-radius: 4px;
-            border: 1px solid var(--rappi-border);
+            border: 1px solid var(--gioma-border);
         }
 
         /* Markdown inside bot bubble */
@@ -286,7 +286,7 @@
         }
 
         .bubble th {
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             color: white;
             padding: 6px 10px;
             text-align: left;
@@ -294,15 +294,15 @@
 
         .bubble td {
             padding: 5px 10px;
-            border-bottom: 1px solid var(--rappi-border);
+            border-bottom: 1px solid var(--gioma-border);
         }
 
         .bubble tr:nth-child(even) td {
-            background: var(--rappi-bg);
+            background: var(--gioma-bg);
         }
 
         .bubble code {
-            background: var(--rappi-gray-light);
+            background: var(--gioma-gray-light);
             padding: 1px 5px;
             border-radius: 4px;
             font-family: 'Consolas', monospace;
@@ -310,7 +310,7 @@
         }
 
         .bubble pre {
-            background: var(--rappi-gray-light);
+            background: var(--gioma-gray-light);
             padding: 10px;
             border-radius: 6px;
             overflow-x: auto;
@@ -318,7 +318,7 @@
         }
 
         .bubble strong {
-            color: var(--rappi-orange-dark);
+            color: var(--gioma-orange-dark);
         }
 
         .bubble ul,
@@ -329,14 +329,14 @@
 
         .bubble h2,
         .bubble h3 {
-            color: var(--rappi-orange-dark);
+            color: var(--gioma-orange-dark);
             margin: 10px 0 4px;
         }
 
-        /* ── Status bubble (mientras procesa) ── */
+        /* â”€â”€ Status bubble (mientras procesa) â”€â”€ */
         .status-bubble {
             background: white;
-            border: 1px solid var(--rappi-border);
+            border: 1px solid var(--gioma-border);
             border-radius: 18px;
             border-bottom-left-radius: 4px;
             padding: 12px 18px;
@@ -345,7 +345,7 @@
             gap: 10px;
             box-shadow: var(--shadow-sm);
             font-size: 13px;
-            color: var(--rappi-gray);
+            color: var(--gioma-gray);
             max-width: 72%;
             transition: all 0.2s;
         }
@@ -353,8 +353,8 @@
         .status-spinner {
             width: 14px;
             height: 14px;
-            border: 2px solid var(--rappi-border);
-            border-top-color: var(--rappi-orange);
+            border: 2px solid var(--gioma-border);
+            border-top-color: var(--gioma-orange);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
             flex-shrink: 0;
@@ -368,9 +368,9 @@
 
         /* Cursor parpadeante al streamear */
         .stream-cursor::after {
-            content: '▋';
+            content: 'â–‹';
             animation: blink 0.7s step-end infinite;
-            color: var(--rappi-orange);
+            color: var(--gioma-orange);
             font-size: 13px;
             margin-left: 1px;
         }
@@ -387,10 +387,10 @@
             }
         }
 
-        /* ── Typing indicator (fallback) ── */
+        /* â”€â”€ Typing indicator (fallback) â”€â”€ */
         .typing-bubble {
             background: white;
-            border: 1px solid var(--rappi-border);
+            border: 1px solid var(--gioma-border);
             border-radius: 18px;
             border-bottom-left-radius: 4px;
             padding: 14px 18px;
@@ -400,14 +400,14 @@
             box-shadow: var(--shadow-sm);
         }
 
-        /* ── Botón de gráfica ── */
+        /* â”€â”€ BotÃ³n de grÃ¡fica â”€â”€ */
         .chart-open-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             margin-top: 12px;
             padding: 10px 20px;
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             color: white !important;
             border: none;
             border-radius: 20px;
@@ -420,7 +420,7 @@
         }
 
         .chart-open-btn:hover {
-            background: var(--rappi-orange-dark);
+            background: var(--gioma-orange-dark);
             transform: translateY(-1px);
             text-decoration: none;
             color: white !important;
@@ -433,7 +433,7 @@
         .typing-dot {
             width: 7px;
             height: 7px;
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             border-radius: 50%;
             animation: bounce 1.2s ease infinite;
         }
@@ -459,9 +459,9 @@
             }
         }
 
-        /* ── Input area ── */
+        /* â”€â”€ Input area â”€â”€ */
         .input-area {
-            border-top: 1px solid var(--rappi-border);
+            border-top: 1px solid var(--gioma-border);
             background: white;
             padding: 16px 24px;
             flex-shrink: 0;
@@ -477,7 +477,7 @@
 
         #user-input {
             flex: 1;
-            border: 1.5px solid var(--rappi-border);
+            border: 1.5px solid var(--gioma-border);
             border-radius: 24px;
             padding: 12px 20px;
             font-size: 14px;
@@ -491,7 +491,7 @@
         }
 
         #user-input:focus {
-            border-color: var(--rappi-orange);
+            border-color: var(--gioma-orange);
             box-shadow: 0 0 0 3px rgba(255, 68, 31, 0.12);
         }
 
@@ -503,7 +503,7 @@
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            background: var(--rappi-orange);
+            background: var(--gioma-orange);
             border: none;
             cursor: pointer;
             display: flex;
@@ -515,7 +515,7 @@
         }
 
         #send-btn:hover {
-            background: var(--rappi-orange-dark);
+            background: var(--gioma-orange-dark);
         }
 
         #send-btn:active {
@@ -541,7 +541,7 @@
             margin-top: 8px;
         }
 
-        /* ── Status toast ── */
+        /* â”€â”€ Status toast â”€â”€ */
         #status-toast {
             position: fixed;
             bottom: 100px;
@@ -563,7 +563,7 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* ── Responsivo ── */
+        /* â”€â”€ Responsivo â”€â”€ */
         @media (max-width: 768px) {
             aside {
                 display: none;
@@ -578,31 +578,31 @@
 
 <body>
 
-    <!-- ── Header ── -->
+    <!-- â”€â”€ Header â”€â”€ -->
     <header>
         <div class="header-left">
-            <div class="logo">🤖</div>
+            <div class="logo">ðŸ¤–</div>
             <div class="header-title">
-                <h1>RappiBot</h1>
-                <p>Asistente de Datos Rappi</p>
+                <h1>GiomaBot</h1>
+                <p>Asistente de Datos Gioma</p>
             </div>
         </div>
         <div class="header-actions">
-            <button class="btn-reset" onclick="resetConversation()">🔄 Nueva conversación</button>
+            <button class="btn-reset" onclick="resetConversation()">ðŸ”„ Nueva conversaciÃ³n</button>
         </div>
     </header>
 
-    <!-- ── Main ── -->
+    <!-- â”€â”€ Main â”€â”€ -->
     <main>
 
         <!-- Sidebar de ejemplos -->
         <aside>
-            <h2>💡 Ejemplos</h2>
+            <h2>ðŸ’¡ Ejemplos</h2>
 
             <div class="example-group">
                 <h3>Filtrado</h3>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Cuáles son las 5 zonas con mayor % Lead Penetration esta semana?
+                    Â¿CuÃ¡les son las 5 zonas con mayor % Lead Penetration esta semana?
                 </button>
                 <button class="example-btn" onclick="sendExample(this)">
                     Zonas de Colombia con Perfect Orders menor al 70%
@@ -612,40 +612,40 @@
             <div class="example-group">
                 <h3>Comparaciones</h3>
                 <button class="example-btn" onclick="sendExample(this)">
-                    Compara Perfect Order entre zonas Wealthy y Non Wealthy en México
+                    Compara Perfect Order entre zonas Wealthy y Non Wealthy en MÃ©xico
                 </button>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Cuál es la diferencia de Gross Profit UE entre High Priority y Not Prioritized?
+                    Â¿CuÃ¡l es la diferencia de Gross Profit UE entre High Priority y Not Prioritized?
                 </button>
             </div>
 
             <div class="example-group">
                 <h3>Tendencias</h3>
                 <button class="example-btn" onclick="sendExample(this)">
-                    Muestra la evolución de Gross Profit UE en Chapinero las últimas 8 semanas
+                    Muestra la evoluciÃ³n de Gross Profit UE en Chapinero las Ãºltimas 8 semanas
                 </button>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Qué zonas han caído más en Perfect Orders en las últimas 4 semanas?
+                    Â¿QuÃ© zonas han caÃ­do mÃ¡s en Perfect Orders en las Ãºltimas 4 semanas?
                 </button>
             </div>
 
             <div class="example-group">
                 <h3>Agregaciones</h3>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Cuál es el promedio de Lead Penetration por país?
+                    Â¿CuÃ¡l es el promedio de Lead Penetration por paÃ­s?
                 </button>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Cuántas órdenes tuvo cada país esta semana?
+                    Â¿CuÃ¡ntas Ã³rdenes tuvo cada paÃ­s esta semana?
                 </button>
             </div>
 
             <div class="example-group">
-                <h3>Análisis avanzado</h3>
+                <h3>AnÃ¡lisis avanzado</h3>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Qué zonas tienen alto Lead Penetration pero bajo Perfect Order?
+                    Â¿QuÃ© zonas tienen alto Lead Penetration pero bajo Perfect Order?
                 </button>
                 <button class="example-btn" onclick="sendExample(this)">
-                    ¿Cuáles son las zonas que más crecen en órdenes en las últimas 5 semanas?
+                    Â¿CuÃ¡les son las zonas que mÃ¡s crecen en Ã³rdenes en las Ãºltimas 5 semanas?
                 </button>
             </div>
 
@@ -655,12 +655,12 @@
                     Graficame el Lead Penetration % por zona en Colombia
                 </button>
                 <button class="example-btn" onclick="sendExample(this)">
-                    Visualiza la evolución de Perfect Orders en las últimas semanas
+                    Visualiza la evoluciÃ³n de Perfect Orders en las Ãºltimas semanas
                 </button>
             </div>
 
             <div class="example-group">
-                <h3>Exportación</h3>
+                <h3>ExportaciÃ³n</h3>
                 <button class="example-btn" onclick="sendExample(this)">
                     Exporta a CSV las 10 zonas con mayor Gross Profit UE
                 </button>
@@ -671,11 +671,11 @@
         <div class="chat-container">
             <div id="messages">
                 <div class="welcome" id="welcome-screen">
-                    <div class="welcome-icon">🤖</div>
-                    <h2>¡Hola! Soy RappiBot</h2>
+                    <div class="welcome-icon">ðŸ¤–</div>
+                    <h2>Â¡Hola! Soy GiomaBot</h2>
                     <p>
-                        Tu asistente de datos de Rappi. Puedo analizar métricas operacionales,
-                        comparar zonas, detectar tendencias, generar gráficas y exportar resultados.<br><br>
+                        Tu asistente de datos de Gioma. Puedo analizar mÃ©tricas operacionales,
+                        comparar zonas, detectar tendencias, generar grÃ¡ficas y exportar resultados.<br><br>
                         Escribe tu pregunta o elige un ejemplo del panel izquierdo.
                     </p>
                 </div>
@@ -684,21 +684,21 @@
             <div class="input-area">
                 <div class="input-row">
                     <textarea id="user-input" rows="1"
-                        placeholder="Pregúntame sobre métricas, zonas, tendencias..."></textarea>
+                        placeholder="PregÃºntame sobre mÃ©tricas, zonas, tendencias..."></textarea>
                     <button id="send-btn" onclick="sendMessage()" title="Enviar">
                         <svg viewBox="0 0 24 24">
                             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
                         </svg>
                     </button>
                 </div>
-                <p class="input-hint">Enter para enviar · Shift+Enter para nueva línea</p>
+                <p class="input-hint">Enter para enviar Â· Shift+Enter para nueva lÃ­nea</p>
             </div>
         </div>
     </main>
 
     <div id="status-toast"></div>
 
-    <!-- ── Scripts ── -->
+    <!-- â”€â”€ Scripts â”€â”€ -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
         const messagesDiv = document.getElementById('messages');
@@ -706,9 +706,9 @@
         const sendBtn = document.getElementById('send-btn');
         const toast = document.getElementById('status-toast');
 
-        // FIX: Genera un ID de sesión único por pestaña del navegador.
-        // Esto garantiza que CADA pestaña/usuario tenga su propia memoria
-        // y no contamine la conversación de otro usuario.
+        // FIX: Genera un ID de sesiÃ³n Ãºnico por pestaÃ±a del navegador.
+        // Esto garantiza que CADA pestaÃ±a/usuario tenga su propia memoria
+        // y no contamine la conversaciÃ³n de otro usuario.
         let sessionId = crypto.randomUUID();
 
         let isLoading = false;
@@ -744,7 +744,7 @@
 
         /**
          * Renderiza el contenido Markdown del bot en el elemento destino.
-         * La gráfica (si la hay) se añade por separado al recibir el evento SSE 'chart'.
+         * La grÃ¡fica (si la hay) se aÃ±ade por separado al recibir el evento SSE 'chart'.
          */
         function renderBotContent(text, targetEl) {
             targetEl.innerHTML = marked.parse(text);
@@ -757,7 +757,7 @@
 
             const avatar = document.createElement('div');
             avatar.className = 'avatar';
-            avatar.textContent = role === 'user' ? '👤' : '🤖';
+            avatar.textContent = role === 'user' ? 'ðŸ‘¤' : 'ðŸ¤–';
 
             const bubble = document.createElement('div');
             bubble.className = 'bubble';
@@ -779,7 +779,7 @@
          * Crea una burbuja de status (spinner + texto).
          * Devuelve { wrapper, textEl } para actualizarla.
          */
-        function addStatusBubble(initialText = '🔀 Iniciando...') {
+        function addStatusBubble(initialText = 'ðŸ”€ Iniciando...') {
             removeWelcome();
             const wrapper = document.createElement('div');
             wrapper.className = 'message bot';
@@ -787,7 +787,7 @@
 
             const avatar = document.createElement('div');
             avatar.className = 'avatar';
-            avatar.textContent = '🤖';
+            avatar.textContent = 'ðŸ¤–';
 
             const bubble = document.createElement('div');
             bubble.className = 'status-bubble';
@@ -814,7 +814,7 @@
          */
         function upgradeToStreamBubble(statusWrapper) {
             const bubble = statusWrapper.querySelector('.status-bubble');
-            // Reemplaza la status-bubble por una bubble normal vacía
+            // Reemplaza la status-bubble por una bubble normal vacÃ­a
             const newBubble = document.createElement('div');
             newBubble.className = 'bubble stream-cursor';
             newBubble.innerHTML = '';
@@ -834,7 +834,7 @@
             addMessage(text, 'user');
 
             // Burbuja de status inicial
-            const { wrapper: processingWrapper, textEl: statusTextEl } = addStatusBubble('🔀 Procesando...');
+            const { wrapper: processingWrapper, textEl: statusTextEl } = addStatusBubble('ðŸ”€ Procesando...');
 
             let streamBubble = null;
             let accumulatedText = '';
@@ -859,9 +859,9 @@
 
                     buffer += decoder.decode(value, { stream: true });
 
-                    // Procesar líneas completas (newline-delimited JSON)
+                    // Procesar lÃ­neas completas (newline-delimited JSON)
                     const lines = buffer.split('\n');
-                    buffer = lines.pop(); // Guardar línea incompleta
+                    buffer = lines.pop(); // Guardar lÃ­nea incompleta
 
                     for (const line of lines) {
                         const trimmed = line.trim();
@@ -891,13 +891,13 @@
                             scrollToBottom();
 
                         } else if (event.type === 'chart') {
-                            // La gráfica llega como HTML completo autosuficiente.
-                            // Creamos un Blob URL para abrirla en nueva pestaña.
+                            // La grÃ¡fica llega como HTML completo autosuficiente.
+                            // Creamos un Blob URL para abrirla en nueva pestaÃ±a.
                             const blob = new Blob([event.html], { type: 'text/html' });
                             const blobUrl = URL.createObjectURL(blob);
 
                             const targetBubble = streamBubble || (() => {
-                                // Si no hubo tokens (poco común), crear burbuja nueva
+                                // Si no hubo tokens (poco comÃºn), crear burbuja nueva
                                 const w = addMessage('', 'bot');
                                 return w.querySelector('.bubble');
                             })();
@@ -907,7 +907,7 @@
                             link.target = '_blank';
                             link.rel = 'noopener noreferrer';
                             link.className = 'chart-open-btn';
-                            link.textContent = '📊 Ver Gráfica en Nueva Pestaña';
+                            link.textContent = 'ðŸ“Š Ver GrÃ¡fica en Nueva PestaÃ±a';
                             targetBubble.appendChild(link);
                             scrollToBottom();
 
@@ -930,7 +930,7 @@
 
             } catch (err) {
                 processingWrapper.remove();
-                addMessage(`❌ Error al conectar con el servidor: ${err.message}`, 'bot');
+                addMessage(`âŒ Error al conectar con el servidor: ${err.message}`, 'bot');
             } finally {
                 isLoading = false;
                 sendBtn.disabled = false;
@@ -941,20 +941,20 @@
         async function resetConversation() {
             try {
                 // El servidor devuelve un nuevo thread_id; lo adoptamos como sessionId
-                // para que esta pestaña arranque con memoria limpia.
+                // para que esta pestaÃ±a arranque con memoria limpia.
                 const res = await fetch('/reset', { method: 'POST' });
                 const data = await res.json();
                 if (data.thread_id) sessionId = data.thread_id;
                 messagesDiv.innerHTML = `
           <div class="welcome" id="welcome-screen">
-            <div class="welcome-icon">🤖</div>
-            <h2>¡Conversación reiniciada!</h2>
+            <div class="welcome-icon">ðŸ¤–</div>
+            <h2>Â¡ConversaciÃ³n reiniciada!</h2>
             <p>Comienza con una nueva pregunta.</p>
           </div>
         `;
-                showToast('✅ Nueva conversación iniciada');
+                showToast('âœ… Nueva conversaciÃ³n iniciada');
             } catch (err) {
-                showToast('❌ Error al reiniciar');
+                showToast('âŒ Error al reiniciar');
             }
         }
 

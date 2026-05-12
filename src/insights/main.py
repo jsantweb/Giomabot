@@ -49,7 +49,7 @@ def _get_insights_langfuse_handler():
         os.environ["LANGFUSE_PUBLIC_KEY"] = os.environ.get("LANGFUSE_INSIGHTS_PUBLIC_KEY", "")
         os.environ["LANGFUSE_HOST"] = os.environ.get("LANGFUSE_INSIGHTS_BASE_URL", "https://cloud.langfuse.com")
         handler = CallbackHandler()
-        handler.trace_name = "rappi-insights"
+        handler.trace_name = "gioma-insights"
         return handler
     except Exception:
         return None
@@ -194,7 +194,7 @@ pre{{padding:14px 18px;overflow-x:auto;border-left:3px solid #FF441F;margin-bott
 <div class="wrap">
 {content}
 <div class="footer">
-  RappIntelligence Analytics Engine &nbsp;&middot;&nbsp; {date} &nbsp;&middot;&nbsp;
+  GiomaIntelligence Analytics Engine &nbsp;&middot;&nbsp; {date} &nbsp;&middot;&nbsp;
   Confidencial &mdash; Solo Alta Direccion
 </div>
 </div>
@@ -203,7 +203,7 @@ pre{{padding:14px 18px;overflow-x:auto;border-left:3px solid #FF441F;margin-bott
 
 
 if __name__ == "__main__":
-    print("RappIntelligence - Pipeline Estrategico v4.0")
+    print("GiomaIntelligence - Pipeline Estrategico v4.0")
     print(f"   Fecha: {REPORT_DATE}")
     print(f"   Modelo: gpt-4o | Max tokens: 16,384 | Max iteraciones: 3")
     print(f"   Herramientas: {len(TOOLS)} | Narrativa integrada\n")
@@ -224,8 +224,8 @@ if __name__ == "__main__":
     )
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    md_path  = os.path.join(script_dir, "Reporte_Estrategico_Rappi.md")
-    pdf_path = os.path.join(script_dir, "Reporte_Estrategico_Rappi.pdf")
+    md_path  = os.path.join(script_dir, "Reporte_Estrategico_Gioma.md")
+    pdf_path = os.path.join(script_dir, "Reporte_Estrategico_Gioma.pdf")
 
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(md_content)

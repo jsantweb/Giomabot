@@ -12,7 +12,7 @@ from src.bot.agent import ask, ask_stream, reset_conversation
 
 ROOT = Path(__file__).parent.parent.resolve()
 
-app = FastAPI(title="RappIntelligence API", version="2.0.0")
+app = FastAPI(title="GiomaIntelligence API", version="2.0.0")
 
 # Archivos estáticos del frontend
 app.mount("/static", StaticFiles(directory=str(ROOT / "static")), name="static")

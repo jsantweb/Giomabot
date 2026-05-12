@@ -1,4 +1,4 @@
-import os
+﻿import os
 import warnings
 import pandas as pd
 import numpy as np
@@ -39,7 +39,7 @@ try:
     if "ORDERS_L1W" in df_merged.columns:
         df_merged["ORDERS_L1W"] = pd.to_numeric(df_merged["ORDERS_L1W"], errors="coerce").fillna(0)
 except Exception as e:
-    print(f"⚠️ {e}")
+    print(f"âš ï¸ {e}")
     df_merged = df_metrics = pd.DataFrame()
     L0 = L1 = L2 = L3 = L4 = None
 
@@ -60,25 +60,25 @@ MP = {  # polarity: 1 = higher is better, -1 = lower is better
 }
 
 DIMS = {
-    "🛒 Experiencia del Usuario": ["Perfect Orders", "Non-Pro PTC > OP", "% Restaurants Sessions With Optimal Assortment"],
-    "💰 Monetización y Rentabilidad": ["Gross Profit UE", "Pro Adoption", "% PRO Users Who Breakeven", "Restaurants Markdowns / GMV"],
-    "🌍 Expansión de Mercado": ["Lead Penetration", "MLTV Top Verticals Adoption", "Turbo Adoption"],
-    "🔄 Conversión en Verticales": ["Restaurants SS > ATC CVR", "Restaurants SST > SS CVR", "Retail SST > SS CVR"],
+    "ðŸ›’ Experiencia del Usuario": ["Perfect Orders", "Non-Pro PTC > OP", "% Restaurants Sessions With Optimal Assortment"],
+    "ðŸ’° MonetizaciÃ³n y Rentabilidad": ["Gross Profit UE", "Pro Adoption", "% PRO Users Who Breakeven", "Restaurants Markdowns / GMV"],
+    "ðŸŒ ExpansiÃ³n de Mercado": ["Lead Penetration", "MLTV Top Verticals Adoption", "Turbo Adoption"],
+    "ðŸ”„ ConversiÃ³n en Verticales": ["Restaurants SS > ATC CVR", "Restaurants SST > SS CVR", "Retail SST > SS CVR"],
 }
 
 RISK_COMBOS = [
-    ("Riesgo Experiencia + Conversión",
+    ("Riesgo Experiencia + ConversiÃ³n",
      ["Perfect Orders", "Non-Pro PTC > OP", "Restaurants SS > ATC CVR"],
-     "Mala calidad de entrega combinada con bajo funnel de conversión → impacto directo en retención."),
-    ("Riesgo Monetización",
+     "Mala calidad de entrega combinada con bajo funnel de conversiÃ³n â†’ impacto directo en retenciÃ³n."),
+    ("Riesgo MonetizaciÃ³n",
      ["Gross Profit UE", "Pro Adoption", "% PRO Users Who Breakeven"],
-     "Márgenes comprimidos con baja adopción Pro → modelo de unit economics comprometido."),
-    ("Riesgo Expansión de Mercado",
+     "MÃ¡rgenes comprimidos con baja adopciÃ³n Pro â†’ modelo de unit economics comprometido."),
+    ("Riesgo ExpansiÃ³n de Mercado",
      ["Lead Penetration", "MLTV Top Verticals Adoption", "Turbo Adoption"],
-     "Pocas tiendas habilitadas + baja adopción de verticales → zona con potencial no explotado."),
+     "Pocas tiendas habilitadas + baja adopciÃ³n de verticales â†’ zona con potencial no explotado."),
     ("Riesgo de Assortment",
      ["% Restaurants Sessions With Optimal Assortment", "Restaurants SST > SS CVR", "Retail SST > SS CVR"],
-     "Catálogo insuficiente que erosiona la conversión en toda la vertical."),
+     "CatÃ¡logo insuficiente que erosiona la conversiÃ³n en toda la vertical."),
 ]
 
 def _n(v, d=3):
@@ -96,7 +96,7 @@ def _prep(source=None):
     - ACCEL        : WOW - WOW_PREV (negative = deterioration accelerating)
     - STREAK       : consecutive weeks of deterioration (0-8)
     - VOLATILITY   : std of available weekly values (L8W..L0W normalised by L0)
-    - DETERI       : boolean — is this row deteriorating (vs polarity)?
+    - DETERI       : boolean â€” is this row deteriorating (vs polarity)?
     - ABS_WOW      : abs value of WOW
     """
     df = (source if source is not None else df_merged).copy()
@@ -123,7 +123,7 @@ def _prep(source=None):
             safe_l1 = df[L1].abs().replace(0, np.nan)
             safe_l2 = df[L2].abs().replace(0, np.nan)
             df["WOW_PREV"] = ((df[L1] - df[L2]) / safe_l2).where(safe_l2.notna(), np.nan)
-            df["ACCEL"] = df["WOW"] - df["WOW_PREV"]  # negative & pol=+1 → deterioration accelerating
+            df["ACCEL"] = df["WOW"] - df["WOW_PREV"]  # negative & pol=+1 â†’ deterioration accelerating
         else:
             df["WOW_PREV"] = np.nan
             df["ACCEL"] = np.nan
@@ -137,7 +137,7 @@ def _prep(source=None):
                 ordered.append(col)
         # deduplicate preserving order (ROLL and plain may coexist)
         seen = set(); ordered = [c for c in ordered if not (c.replace("_ROLL","") in seen or seen.add(c.replace("_ROLL","")))]
-        # oldest → newest
+        # oldest â†’ newest
         if len(ordered) >= 2:
             def _streak_row(row):
                 vals = [row[c] for c in ordered if pd.notna(row.get(c))]
@@ -170,9 +170,9 @@ def _prep(source=None):
 @tool
 def get_priority_matrix() -> str:
     """
-    Tabla cruzada Priorización × Tipo de Zona con % de zonas saludables en cada segmento.
-    Responde: ¿las zonas prioritarias están peor que las no prioritarias?
-    ¿El problema es más agudo en zonas Wealthy o Non Wealthy?
+    Tabla cruzada PriorizaciÃ³n Ã— Tipo de Zona con % de zonas saludables en cada segmento.
+    Responde: Â¿las zonas prioritarias estÃ¡n peor que las no prioritarias?
+    Â¿El problema es mÃ¡s agudo en zonas Wealthy o Non Wealthy?
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -185,41 +185,41 @@ def get_priority_matrix() -> str:
 
     rows_out = []
     for prio in prio_order:
-        row = {"Priorización": prio}
+        row = {"PriorizaciÃ³n": prio}
         for ztype in type_order:
             seg = df[(df["ZONE_PRIORITIZATION"].str.contains(prio, case=False, na=False)) &
                      (df["ZONE_TYPE"].str.contains(ztype, case=False, na=False))]
             nz = seg["ZONE"].nunique()
             if nz == 0:
-                row[ztype] = "—"
+                row[ztype] = "â€”"
                 row[f"{ztype}_n"] = 0
                 continue
             anom = seg[seg["DETERI"] & (seg["ABS_WOW"] > 0.10)]["ZONE"].nunique()
             health = round((1 - anom / nz) * 100, 1)
             avg_wow = (seg["WOW"] * seg["POL"]).mean() * 100
-            ico = "🔴" if health < 70 else ("🟡" if health < 85 else "🟢")
-            row[ztype] = f"{ico} {health}% estables ({nz} zonas, Δ{avg_wow:+.1f}% WoW)"
+            ico = "ðŸ”´" if health < 70 else ("ðŸŸ¡" if health < 85 else "ðŸŸ¢")
+            row[ztype] = f"{ico} {health}% estables ({nz} zonas, Î”{avg_wow:+.1f}% WoW)"
             row[f"{ztype}_n"] = nz
         rows_out.append(row)
 
-    table = "| Priorización | Wealthy | Non Wealthy |\n"
+    table = "| PriorizaciÃ³n | Wealthy | Non Wealthy |\n"
     table += "|:-------------|:--------|:------------|\n"
     for r in rows_out:
-        table += f"| **{r['Priorización']}** | {r.get('Wealthy','—')} | {r.get('Non Wealthy','—')} |\n"
+        table += f"| **{r['PriorizaciÃ³n']}** | {r.get('Wealthy','â€”')} | {r.get('Non Wealthy','â€”')} |\n"
 
     # Key facts
-    hp_rows = [r for r in rows_out if "High Priority" in r["Priorización"]]
+    hp_rows = [r for r in rows_out if "High Priority" in r["PriorizaciÃ³n"]]
     hp_worst = None
     hp_worst_val = 999
     for r in rows_out:
         for zt in type_order:
-            cell = r.get(zt, "—")
+            cell = r.get(zt, "â€”")
             if "%" in str(cell):
                 try:
                     val = float(str(cell).split("%")[0].split()[-1])
-                    if val < hp_worst_val and "High Priority" in r["Priorización"]:
+                    if val < hp_worst_val and "High Priority" in r["PriorizaciÃ³n"]:
                         hp_worst_val = val
-                        hp_worst = f"{r['Priorización']} / {zt}"
+                        hp_worst = f"{r['PriorizaciÃ³n']} / {zt}"
                 except Exception:
                     pass
 
@@ -230,39 +230,39 @@ def get_priority_matrix() -> str:
     ]["ZONE"].nunique()
 
     facts = (
-        f"- **Zonas High Priority en la red**: {total_hp} ({total_hp_anom} con anomalías críticas esta semana)\n"
-        f"- **Segmento más crítico** (menor % estables): {hp_worst or 'N/A'} → solo {hp_worst_val:.0f}% de las zonas están estables\n"
-        "- **Cómo leer:** 🔴 <70% de zonas estables · 🟡 70–85% · 🟢 >85%. Δ = cambio WoW promedio.\n"
+        f"- **Zonas High Priority en la red**: {total_hp} ({total_hp_anom} con anomalÃ­as crÃ­ticas esta semana)\n"
+        f"- **Segmento mÃ¡s crÃ­tico** (menor % estables): {hp_worst or 'N/A'} â†’ solo {hp_worst_val:.0f}% de las zonas estÃ¡n estables\n"
+        "- **CÃ³mo leer:** ðŸ”´ <70% de zonas estables Â· ðŸŸ¡ 70â€“85% Â· ðŸŸ¢ >85%. Î” = cambio WoW promedio.\n"
     )
 
     return (
-        "## 🗺️ Mapa Estratégico: Priorización × Tipo de Zona\n\n"
+        "## ðŸ—ºï¸ Mapa EstratÃ©gico: PriorizaciÃ³n Ã— Tipo de Zona\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
-        "_Zonas Estables = % de zonas del segmento sin anomalías críticas (WoW >10% deterioro)._\n"
+        "_Zonas Estables = % de zonas del segmento sin anomalÃ­as crÃ­ticas (WoW >10% deterioro)._\n"
     )
 
 
 @tool
 def get_momentum_analysis() -> str:
     """
-    Detecta zonas donde el RITMO de deterioro se está acelerando esta semana vs la anterior.
-    Una zona con WoW de -5% que venía de -1% es más urgente que una con WoW de -8% que viene de -10%.
+    Detecta zonas donde el RITMO de deterioro se estÃ¡ acelerando esta semana vs la anterior.
+    Una zona con WoW de -5% que venÃ­a de -1% es mÃ¡s urgente que una con WoW de -8% que viene de -10%.
     Prioriza zonas High Priority / Prioritized.
     """
     if df_merged.empty or L0 is None or L2 is None:
         return "Error: datos insuficientes para momentum (se necesita L0, L1, L2)."
     df = _prep()
     if "ACCEL" not in df.columns or df["ACCEL"].isna().all():
-        return "## ⚡ Momentum\n\nDatos insuficientes para calcular aceleración.\n"
+        return "## âš¡ Momentum\n\nDatos insuficientes para calcular aceleraciÃ³n.\n"
 
     acc = df[df["DETERI"] & df["ACCEL"].notna()].copy()
     acc["ACCEL_SIGNED"] = acc["ACCEL"] * acc["POL"]
     acc = acc[acc["ACCEL_SIGNED"] < -0.01]
 
     if acc.empty:
-        return "## ⚡ Momentum\n\nSin zonas con deterioro acelerando esta semana.\n"
+        return "## âš¡ Momentum\n\nSin zonas con deterioro acelerando esta semana.\n"
 
     # Priority weight
     prio_weight = {"high priority": 3, "prioritized": 2, "not prioritized": 1}
@@ -276,55 +276,55 @@ def get_momentum_analysis() -> str:
     worst = acc.iloc[0]
 
     facts = (
-        f"- **Deterioros acelerando**: {n_acc} combinaciones zona/métrica en {nz_acc} zonas únicas\n"
+        f"- **Deterioros acelerando**: {n_acc} combinaciones zona/mÃ©trica en {nz_acc} zonas Ãºnicas\n"
         f"- **De esas, en zonas prioritarias**: {hp_acc} zonas (High Priority + Prioritized)\n"
-        f"- **Caso más urgente**: {worst['ZONE']} ({worst['COUNTRY']}) — '{worst['METRIC']}' "
-        f"pasó de WoW {worst['WOW_PREV']*100:+.1f}% a {worst['WOW']*100:+.1f}% → aceleración de "
+        f"- **Caso mÃ¡s urgente**: {worst['ZONE']} ({worst['COUNTRY']}) â€” '{worst['METRIC']}' "
+        f"pasÃ³ de WoW {worst['WOW_PREV']*100:+.1f}% a {worst['WOW']*100:+.1f}% â†’ aceleraciÃ³n de "
         f"{worst['ACCEL_SIGNED']*100:.1f} pp\n"
     )
 
-    table = "| País | Ciudad | Zona | Tipo | Priorización | Métrica | WoW L1→L0 | WoW L2→L1 | Aceleración |\n"
+    table = "| PaÃ­s | Ciudad | Zona | Tipo | PriorizaciÃ³n | MÃ©trica | WoW L1â†’L0 | WoW L2â†’L1 | AceleraciÃ³n |\n"
     table += "|------|--------|------|------|:------------:|---------|:---------:|:---------:|:-----------:|\n"
     for _, r in acc.iterrows():
-        accel_str = f"⚠️ {r['ACCEL_SIGNED']*100:.1f} pp" if r["ACCEL_SIGNED"] < -0.05 else f"{r['ACCEL_SIGNED']*100:.1f} pp"
+        accel_str = f"âš ï¸ {r['ACCEL_SIGNED']*100:.1f} pp" if r["ACCEL_SIGNED"] < -0.05 else f"{r['ACCEL_SIGNED']*100:.1f} pp"
         table += (f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} "
-                  f"| {r.get('ZONE_TYPE','—')} | {r.get('ZONE_PRIORITIZATION','—')} "
+                  f"| {r.get('ZONE_TYPE','â€”')} | {r.get('ZONE_PRIORITIZATION','â€”')} "
                   f"| {r['METRIC']} | {r['WOW']*100:+.1f}% | {r['WOW_PREV']*100:+.1f}% "
                   f"| {accel_str} |\n")
 
     return (
-        "## ⚡ Momentum — Deterioros que se Están Acelerando\n\n"
+        "## âš¡ Momentum â€” Deterioros que se EstÃ¡n Acelerando\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
-        "_Aceleración = diferencia entre WoW actual y WoW de la semana anterior. "
-        "Cuanto más negativo, más rápido empeora._\n"
+        "_AceleraciÃ³n = diferencia entre WoW actual y WoW de la semana anterior. "
+        "Cuanto mÃ¡s negativo, mÃ¡s rÃ¡pido empeora._\n"
     )
 
 
 
 METRIC_BUSINESS_MEANING = {
-    "% PRO Users Who Breakeven": "Usuarios con suscripción Pro cuyo valor generado para la empresa (a través de compras, comisiones, etc.) ha cubierto el costo total de su membresía / Total de usuarios suscripción Pro",
-    "% Restaurants Sessions With Optimal Assortment": "Sesiones con un mínimo de 40 restaurantes/ Total de sesiones",
-    "Gross Profit UE": "Margen bruto de ganancia / Total de órdenes",
-    "Lead Penetration": "Tiendas habilitadas en Rappi / (Tiendas, previamente identificadas como prospectos (leads) + Tiendas habilitadas + tiendas salieron de Rappi )",
-    "MLTV Top Verticals Adoption": "Usuarios con órdenes en diferentes verticales (restaurantes, super, pharmacy, liquors) / Total usuarios.",
-    "Non-Pro PTC > OP": "Conversión de usuarios No Pro en \"Proceed to Checkout\" a \"Order Placed\"",
-    "Perfect Orders": "Orders sin cancelaciones o defectos o demora / Total de órdenes",
-    "Pro Adoption": "Usuarios suscripción Pro / Total usuarios de Rappi",
-    "Restaurants Markdowns / GMV": "Descuentos totales en órdenes de restaurantes  / Total Gross Merchandise Value Restaurantes",
-    "Restaurants SS > ATC CVR": "Conversión en restaurantes de \"Select Store\" a \"Add to Cart\"",
-    "Restaurants SST > SS CVR": "Porcentaje de usuarios que, después de seleccionar un Restaurantes o \"Supermercados\"), proceden a seleccionar una tienda en particular de la lista que se les presenta.",
-    "Retail SST > SS CVR": "Porcentaje de usuarios que, después de seleccionar un Supermercados, proceden a seleccionar una tienda en particular de la lista que se les presenta.",
-    "Turbo Adoption": "Total de usuarios que compran en Turbo (Servicio fast de Rappi) / total de usuarios de Rappi con tiendas de turbo disponible",
+    "% PRO Users Who Breakeven": "Usuarios con suscripciÃ³n Pro cuyo valor generado para la empresa (a travÃ©s de compras, comisiones, etc.) ha cubierto el costo total de su membresÃ­a / Total de usuarios suscripciÃ³n Pro",
+    "% Restaurants Sessions With Optimal Assortment": "Sesiones con un mÃ­nimo de 40 restaurantes/ Total de sesiones",
+    "Gross Profit UE": "Margen bruto de ganancia / Total de Ã³rdenes",
+    "Lead Penetration": "Tiendas habilitadas en Gioma / (Tiendas, previamente identificadas como prospectos (leads) + Tiendas habilitadas + tiendas salieron de Gioma )",
+    "MLTV Top Verticals Adoption": "Usuarios con Ã³rdenes en diferentes verticales (restaurantes, super, pharmacy, liquors) / Total usuarios.",
+    "Non-Pro PTC > OP": "ConversiÃ³n de usuarios No Pro en \"Proceed to Checkout\" a \"Order Placed\"",
+    "Perfect Orders": "Orders sin cancelaciones o defectos o demora / Total de Ã³rdenes",
+    "Pro Adoption": "Usuarios suscripciÃ³n Pro / Total usuarios de Gioma",
+    "Restaurants Markdowns / GMV": "Descuentos totales en Ã³rdenes de restaurantes  / Total Gross Merchandise Value Restaurantes",
+    "Restaurants SS > ATC CVR": "ConversiÃ³n en restaurantes de \"Select Store\" a \"Add to Cart\"",
+    "Restaurants SST > SS CVR": "Porcentaje de usuarios que, despuÃ©s de seleccionar un Restaurantes o \"Supermercados\"), proceden a seleccionar una tienda en particular de la lista que se les presenta.",
+    "Retail SST > SS CVR": "Porcentaje de usuarios que, despuÃ©s de seleccionar un Supermercados, proceden a seleccionar una tienda en particular de la lista que se les presenta.",
+    "Turbo Adoption": "Total de usuarios que compran en Turbo (Servicio fast de Gioma) / total de usuarios de Gioma con tiendas de turbo disponible",
 }
 
 @tool
 def get_ecosystem_health() -> str:
     """
-    Punto de partida del reporte. Muestra el estado general del negocio identificando cuáles métricas
-    específicas están liderando el deterioro y cuáles muestran recuperación, con su definición
-    de negocio. Sin agregados abstractos por categoría.
+    Punto de partida del reporte. Muestra el estado general del negocio identificando cuÃ¡les mÃ©tricas
+    especÃ­ficas estÃ¡n liderando el deterioro y cuÃ¡les muestran recuperaciÃ³n, con su definiciÃ³n
+    de negocio. Sin agregados abstractos por categorÃ­a.
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -355,35 +355,35 @@ def get_ecosystem_health() -> str:
                .head(6))
 
     coverage = (
-        f"- **Cobertura**: {nc} países · {nci} ciudades · {nz} zonas\n"
-        f"- **Métricas monitoreadas**: {nm} indicadores · {N:,} combinaciones zona/métrica analizadas\n"
-        f"- **Órdenes totales L0W**: {int(ord_total):,}\n"
+        f"- **Cobertura**: {nc} paÃ­ses Â· {nci} ciudades Â· {nz} zonas\n"
+        f"- **MÃ©tricas monitoreadas**: {nm} indicadores Â· {N:,} combinaciones zona/mÃ©trica analizadas\n"
+        f"- **Ã“rdenes totales L0W**: {int(ord_total):,}\n"
         f"- **Balance general**: {n_det:,} registros deteriorando ({n_det/N*100:.1f}%) vs "
         f"{n_imp:,} mejorando ({n_imp/N*100:.1f}%)\n"
     )
 
-    det_rows = "| Métrica | Zonas Afectadas | Δ WoW Promedio | Definición |\n"
+    det_rows = "| MÃ©trica | Zonas Afectadas | Î” WoW Promedio | DefiniciÃ³n |\n"
     det_rows += "|---------|:--------------:|:--------------:|------------|\n"
     for _, r in top_det.iterrows():
-        meaning = METRIC_BUSINESS_MEANING.get(r["METRIC"], "Métrica del ecosistema")
+        meaning = METRIC_BUSINESS_MEANING.get(r["METRIC"], "MÃ©trica del ecosistema")
         det_rows += (f"| {r['METRIC']} | {int(r['zones_det'])} | {r['avg_signed_wow']:+.2f}% "
                      f"| {meaning} |\n")
 
-    imp_rows = "| Métrica | Zonas Mejorando | Δ WoW Promedio | Definición |\n"
+    imp_rows = "| MÃ©trica | Zonas Mejorando | Î” WoW Promedio | DefiniciÃ³n |\n"
     imp_rows += "|---------|:--------------:|:--------------:|------------|\n"
     for _, r in top_imp.iterrows():
-        meaning = METRIC_BUSINESS_MEANING.get(r["METRIC"], "Métrica del ecosistema")
+        meaning = METRIC_BUSINESS_MEANING.get(r["METRIC"], "MÃ©trica del ecosistema")
         imp_rows += (f"| {r['METRIC']} | {int(r['zones_imp'])} | {r['avg_signed_wow']:+.2f}% "
                      f"| {meaning} |\n")
 
     return (
-        "## 🌡️ Estado del Ecosistema Rappi — Semana Actual\n\n"
-        "**CONTEXTO GEOGRÁFICO Y DE VOLUMEN** *(cita estos datos en la intro)*:\n"
+        "## ðŸŒ¡ï¸ Estado del Ecosistema Gioma â€” Semana Actual\n\n"
+        "**CONTEXTO GEOGRÃFICO Y DE VOLUMEN** *(cita estos datos en la intro)*:\n"
         f"{coverage}\n"
-        "**⚠️ Métricas Liderando el Deterioro** *(usa los NOMBRES de estas métricas en la narrativa, "
-        "NO nombres de categorías. Usa la columna 'Qué significa' para explicar el impacto)*:\n"
+        "**âš ï¸ MÃ©tricas Liderando el Deterioro** *(usa los NOMBRES de estas mÃ©tricas en la narrativa, "
+        "NO nombres de categorÃ­as. Usa la columna 'QuÃ© significa' para explicar el impacto)*:\n"
         f"{det_rows}\n"
-        "**✅ Métricas con Mayor Recuperación** *(igualmente, usa nombres de métricas y el impacto)*:\n"
+        "**âœ… MÃ©tricas con Mayor RecuperaciÃ³n** *(igualmente, usa nombres de mÃ©tricas y el impacto)*:\n"
         f"{imp_rows}\n"
     )
 
@@ -391,9 +391,9 @@ def get_ecosystem_health() -> str:
 @tool
 def get_country_summary() -> str:
     """
-    Agrega el desempeño al nivel de país: zonas con anomalías, zonas en tendencia negativa,
-    métrica crítica por país, volumen de órdenes y score de estabilidad.
-    Incluye hechos clave para que la narrativa cite números reales.
+    Agrega el desempeÃ±o al nivel de paÃ­s: zonas con anomalÃ­as, zonas en tendencia negativa,
+    mÃ©trica crÃ­tica por paÃ­s, volumen de Ã³rdenes y score de estabilidad.
+    Incluye hechos clave para que la narrativa cite nÃºmeros reales.
     """
     if df_merged.empty or L0 is None or L1 is None:
         return "Error: datos no disponibles."
@@ -415,9 +415,9 @@ def get_country_summary() -> str:
             tz3 = 0
         orders = g.drop_duplicates(["ZONE"])["ORDERS_L0W"].sum()
         wm_ser = g[g["DETERI"]].groupby("METRIC").size()
-        wm = wm_ser.idxmax() if not wm_ser.empty else "—"
+        wm = wm_ser.idxmax() if not wm_ser.empty else "â€”"
         estabil = round((1 - az / max(tz, 1)) * 100, 1)
-        ico = "🔴" if estabil < 70 else ("🟡" if estabil < 85 else "🟢")
+        ico = "ðŸ”´" if estabil < 70 else ("ðŸŸ¡" if estabil < 85 else "ðŸŸ¢")
         rows.append((ico, country, tz, az, tz3, wm, f"{int(orders):,}", f"{estabil}%"))
 
     rows.sort(key=lambda x: float(x[7].rstrip('%')))
@@ -427,18 +427,18 @@ def get_country_summary() -> str:
     total_anom = sum(r[3] for r in rows)
 
     facts = (
-        f"- **País más crítico**: {worst_c} ({worst_h} de zonas estables)\n"
-        f"- **País más estable**: {best_c} ({best_h})\n"
-        f"- **Total de zonas con anomalías críticas** en toda la red: {total_anom}\n"
+        f"- **PaÃ­s mÃ¡s crÃ­tico**: {worst_c} ({worst_h} de zonas estables)\n"
+        f"- **PaÃ­s mÃ¡s estable**: {best_c} ({best_h})\n"
+        f"- **Total de zonas con anomalÃ­as crÃ­ticas** en toda la red: {total_anom}\n"
     )
 
-    table = "| | País | Zonas | Con Anomalías | Tendencia ↓ 3W | Métrica Crítica | Órdenes L0W | Estables % |\n"
+    table = "| | PaÃ­s | Zonas | Con AnomalÃ­as | Tendencia â†“ 3W | MÃ©trica CrÃ­tica | Ã“rdenes L0W | Estables % |\n"
     table += "|-|------|:-----:|:-------------:|:--------------:|-----------------|:-----------:|:----------:|\n"
     for r in rows:
         table += f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} |\n"
 
     return (
-        "## 🌎 Desempeño por País\n\n"
+        "## ðŸŒŽ DesempeÃ±o por PaÃ­s\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
@@ -449,8 +449,8 @@ def get_country_summary() -> str:
 @tool
 def get_city_level_analysis() -> str:
     """
-    Agrega el desempeño al nivel de ciudad. Identifica las 5 ciudades con más problemas
-    y las 5 con mejor desempeño, usando métricas ponderadas por volumen de órdenes.
+    Agrega el desempeÃ±o al nivel de ciudad. Identifica las 5 ciudades con mÃ¡s problemas
+    y las 5 con mejor desempeÃ±o, usando mÃ©tricas ponderadas por volumen de Ã³rdenes.
     """
     if df_merged.empty or L0 is None or L1 is None:
         return "Error: datos no disponibles."
@@ -466,11 +466,11 @@ def get_city_level_analysis() -> str:
         orders = g.drop_duplicates("ZONE")["ORDERS_L0W"].sum()
         estabil = round((1 - anom/max(nz,1))*100, 1)
         wm_ser = g[g["DETERI"]].groupby("METRIC").size()
-        wm = wm_ser.idxmax() if not wm_ser.empty else "—"
+        wm = wm_ser.idxmax() if not wm_ser.empty else "â€”"
         city_rows.append({
-            "País": country, "Ciudad": city, "Zonas": nz,
-            "Con Anomalías": anom, "Δ WoW Avg": avg_signed,
-            "Órdenes": orders, "Estables%": estabil, "Métrica Débil": wm
+            "PaÃ­s": country, "Ciudad": city, "Zonas": nz,
+            "Con AnomalÃ­as": anom, "Î” WoW Avg": avg_signed,
+            "Ã“rdenes": orders, "Estables%": estabil, "MÃ©trica DÃ©bil": wm
         })
 
     df_c = pd.DataFrame(city_rows)
@@ -482,28 +482,28 @@ def get_city_level_analysis() -> str:
 
     def _tbl(sub, title, ico):
         t  = f"\n### {ico} {title}\n"
-        t += "| País | Ciudad | Zonas | Anomalías | Órdenes L0W | Δ WoW Promedio | Estables% | Métrica Débil |\n"
+        t += "| PaÃ­s | Ciudad | Zonas | AnomalÃ­as | Ã“rdenes L0W | Î” WoW Promedio | Estables% | MÃ©trica DÃ©bil |\n"
         t += "|------|--------|:-----:|:---------:|:-----------:|:--------------:|:---------:|---------------|\n"
         for _, r in sub.iterrows():
-            t += (f"| {r['País']} | {r['Ciudad']} | {r['Zonas']} | {r['Con Anomalías']} "
-                  f"| {int(r['Órdenes']):,} | {r['Δ WoW Avg']:+.2f}% | {r['Estables%']}% | {r['Métrica Débil']} |\n")
+            t += (f"| {r['PaÃ­s']} | {r['Ciudad']} | {r['Zonas']} | {r['Con AnomalÃ­as']} "
+                  f"| {int(r['Ã“rdenes']):,} | {r['Î” WoW Avg']:+.2f}% | {r['Estables%']}% | {r['MÃ©trica DÃ©bil']} |\n")
         return t
 
     worst_city = bottom_df.iloc[0]['Ciudad']; worst_h = bottom_df.iloc[0]['Estables%']
     best_city  = top_df.iloc[0]['Ciudad'];   best_h  = top_df.iloc[0]['Estables%']
     facts = (
-        f"- **Ciudad más crítica**: {worst_city} (solo {worst_h}% de zonas estables)\n"
-        f"- **Ciudad más estable**: {best_city} ({best_h}% de zonas estables)\n"
+        f"- **Ciudad mÃ¡s crÃ­tica**: {worst_city} (solo {worst_h}% de zonas estables)\n"
+        f"- **Ciudad mÃ¡s estable**: {best_city} ({best_h}% de zonas estables)\n"
         f"- **Total ciudades analizadas**: {len(df_c)}\n"
     )
 
     return (
-        "## 🏙️ Desempeño por Ciudad\n\n"
+        "## ðŸ™ï¸ DesempeÃ±o por Ciudad\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
-        + _tbl(bottom_df, "Ciudades con Mayor Riesgo", "🔴")
-        + _tbl(top_df,    "Ciudades con Mejor Desempeño", "🟢")
-        + "\n_Estables% = % de zonas sin anomalías críticas._\n"
+        + _tbl(bottom_df, "Ciudades con Mayor Riesgo", "ðŸ”´")
+        + _tbl(top_df,    "Ciudades con Mejor DesempeÃ±o", "ðŸŸ¢")
+        + "\n_Estables% = % de zonas sin anomalÃ­as crÃ­ticas._\n"
     )
 
 
@@ -511,9 +511,9 @@ def get_city_level_analysis() -> str:
 @tool
 def get_critical_anomalies(threshold: float = 0.10, top_n: int = 15) -> str:
     """
-    Detecta zonas con cambios drásticos WoW > umbral.
+    Detecta zonas con cambios drÃ¡sticos WoW > umbral.
     EDGE CASE: Aplica Volume Threshold (P25 de la ciudad) para evitar falsos positivos
-    por ley de números pequeños (ej. zona con 2→4 órdenes = +100% pero irrelevante).
+    por ley de nÃºmeros pequeÃ±os (ej. zona con 2â†’4 Ã³rdenes = +100% pero irrelevante).
     """
     if df_merged.empty or L0 is None or L1 is None:
         return "Error: datos no disponibles."
@@ -538,32 +538,32 @@ def get_critical_anomalies(threshold: float = 0.10, top_n: int = 15) -> str:
     top_met_n = det.groupby("METRIC").size().max() if not det.empty else 0
 
     facts = (
-        f"- **Total anomalías detectadas** (WoW > {threshold*100:.0f}%, filtradas por volumen P25): {n_anom:,} en {n_zones} zonas\n"
-        f"- **Deterioros críticos**: {len(det)} · **Mejoras destacadas**: {len(mej)}\n"
-        f"- **Peor deterioro individual**: {worst_z} ({worst_country}) — '{worst_m}' cayó {worst_c:.1f}% en 1 semana\n"
-        f"- **Métrica más afectada**: '{top_met}' aparece en {top_met_n} zonas con deterioro crítico\n"
+        f"- **Total anomalÃ­as detectadas** (WoW > {threshold*100:.0f}%, filtradas por volumen P25): {n_anom:,} en {n_zones} zonas\n"
+        f"- **Deterioros crÃ­ticos**: {len(det)} Â· **Mejoras destacadas**: {len(mej)}\n"
+        f"- **Peor deterioro individual**: {worst_z} ({worst_country}) â€” '{worst_m}' cayÃ³ {worst_c:.1f}% en 1 semana\n"
+        f"- **MÃ©trica mÃ¡s afectada**: '{top_met}' aparece en {top_met_n} zonas con deterioro crÃ­tico\n"
     )
 
     def _tbl(src, ico):
         if src.empty:
             return "Sin registros.\n"
-        t = "| País | Ciudad | Zona | Priorización | Métrica | L1W | L0W | Δ% |\n"
+        t = "| PaÃ­s | Ciudad | Zona | PriorizaciÃ³n | MÃ©trica | L1W | L0W | Î”% |\n"
         t += "|------|--------|------|:------------:|---------|:---:|:---:|:--:|\n"
         for _, r in src.iterrows():
-            sgn = "🔴" if r["DETERI"] else "🟢"
+            sgn = "ðŸ”´" if r["DETERI"] else "ðŸŸ¢"
             t += (f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} "
-                  f"| {r.get('ZONE_PRIORITIZATION','—')} | {r['METRIC']} "
+                  f"| {r.get('ZONE_PRIORITIZATION','â€”')} | {r['METRIC']} "
                   f"| {_n(r[L1])} | {_n(r[L0])} | {sgn} {r['ABS_WOW']*100:.1f}% |\n")
         return t
 
     return (
-        f"## 🚨 Anomalías Críticas (Cambio WoW > {threshold*100:.0f}%)\n\n"
+        f"## ðŸš¨ AnomalÃ­as CrÃ­ticas (Cambio WoW > {threshold*100:.0f}%)\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
-        "### 🔴 Deterioros Críticos\n"
-        f"{_tbl(det, '🔴')}\n"
-        "### 🟢 Mejoras Destacadas\n"
-        f"{_tbl(mej, '🟢')}\n"
+        "### ðŸ”´ Deterioros CrÃ­ticos\n"
+        f"{_tbl(det, 'ðŸ”´')}\n"
+        "### ðŸŸ¢ Mejoras Destacadas\n"
+        f"{_tbl(mej, 'ðŸŸ¢')}\n"
     )
 
 
@@ -571,8 +571,8 @@ def get_critical_anomalies(threshold: float = 0.10, top_n: int = 15) -> str:
 def get_worrisome_trends(top_n: int = 15) -> str:
     """
     Identifica zonas con deterioro consecutivo en 3+ semanas.
-    EDGE CASE: Solo reporta si delta acumulado (L0W vs L3W) > 1 desviación estándar
-    histórica de esa métrica. Evita reportar fluctuaciones mínimas como deterioro.
+    EDGE CASE: Solo reporta si delta acumulado (L0W vs L3W) > 1 desviaciÃ³n estÃ¡ndar
+    histÃ³rica de esa mÃ©trica. Evita reportar fluctuaciones mÃ­nimas como deterioro.
     """
     if df_merged.empty or not all([L0, L1, L2, L3]):
         return "Error: datos insuficientes para tendencias."
@@ -613,10 +613,10 @@ def get_worrisome_trends(top_n: int = 15) -> str:
     worst_streak = int(worst_tr.get("STREAK", 0)) if worst_tr is not None else 0
 
     facts = (
-        f"- **Tendencias significativas** (3+W consecutivas, delta > 1σ): {n_tr} en {nz_tr} zonas\n"
+        f"- **Tendencias significativas** (3+W consecutivas, delta > 1Ïƒ): {n_tr} en {nz_tr} zonas\n"
         f"- **Zonas High Priority con tendencia estructural**: {n_hp_trend}\n"
         f"- **Deterioro 4+ semanas consecutivas**: {n4w} registros\n"
-        f"- **Caso mas grave**: {worst_tz} — '{worst_tm}' acumula {worst_td:.1f}% desde L3W "
+        f"- **Caso mas grave**: {worst_tz} â€” '{worst_tm}' acumula {worst_td:.1f}% desde L3W "
         f"(streak: {worst_streak} semanas consecutivas)\n"
     )
 
@@ -624,28 +624,28 @@ def get_worrisome_trends(top_n: int = 15) -> str:
     table += "|------|--------|------|------|:------------:|---------|:---:|:---:|:---:|:---:|:---------:|:------:|\n"
     for _, r in tr.iterrows():
         streak = int(r.get("STREAK", 0))
-        streak_str = f"🔥 {streak}W" if streak >= 5 else f"{streak}W"
+        streak_str = f"ðŸ”¥ {streak}W" if streak >= 5 else f"{streak}W"
         table += (f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} "
-                  f"| {r.get('ZONE_TYPE', '—')} | {r.get('ZONE_PRIORITIZATION', '—')} "
+                  f"| {r.get('ZONE_TYPE', 'â€”')} | {r.get('ZONE_PRIORITIZATION', 'â€”')} "
                   f"| {r['METRIC']} "
                   f"| {_n(r[L3])} | {_n(r[L2])} | {_n(r[L1])} | {_n(r[L0])} "
-                  f"| 🔴 {r['TOTAL_DETERI']*100:.1f}% | {streak_str} |\n")
+                  f"| ðŸ”´ {r['TOTAL_DETERI']*100:.1f}% | {streak_str} |\n")
 
     return (
-        "## 📉 Tendencias Preocupantes (3+ Semanas, Estadísticamente Significativas)\n\n"
+        "## ðŸ“‰ Tendencias Preocupantes (3+ Semanas, EstadÃ­sticamente Significativas)\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
-        "_Filtro: solo tendencias cuyo delta acumulado supera 1σ de la métrica. "
-        "Streak = semanas consecutivas. 🔥 = 5+W._\n"
+        "_Filtro: solo tendencias cuyo delta acumulado supera 1Ïƒ de la mÃ©trica. "
+        "Streak = semanas consecutivas. ðŸ”¥ = 5+W._\n"
     )
 
 @tool
 def get_multivariate_risk_zones() -> str:
     """
-    Análisis multivariado: identifica zonas con MÚLTIPLES métricas simultáneamente
-    en el cuartil inferior de su país. Agrupa por clúster de riesgo de negocio
-    (Experiencia, Monetización, Expansión, Conversión). Estas son las zonas de mayor riesgo sistémico.
+    AnÃ¡lisis multivariado: identifica zonas con MÃšLTIPLES mÃ©tricas simultÃ¡neamente
+    en el cuartil inferior de su paÃ­s. Agrupa por clÃºster de riesgo de negocio
+    (Experiencia, MonetizaciÃ³n, ExpansiÃ³n, ConversiÃ³n). Estas son las zonas de mayor riesgo sistÃ©mico.
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -677,44 +677,44 @@ def get_multivariate_risk_zones() -> str:
 
         for _, r in zone_danger_count.iterrows():
             all_risk_rows.append({
-                "Clúster": cluster_name,
-                "País": r["COUNTRY"], "Ciudad": r["CITY"], "Zona": r["ZONE"],
-                "Métricas en Riesgo": ", ".join(r["METRICAS_EN_RIESGO"]),
+                "ClÃºster": cluster_name,
+                "PaÃ­s": r["COUNTRY"], "Ciudad": r["CITY"], "Zona": r["ZONE"],
+                "MÃ©tricas en Riesgo": ", ".join(r["METRICAS_EN_RIESGO"]),
                 "# Dimensiones": r["N_RIESGO"],
-                "Órdenes L0W": int(r.get("ORDERS_L0W",0)),
+                "Ã“rdenes L0W": int(r.get("ORDERS_L0W",0)),
                 "_desc": cluster_desc,
             })
 
     if not all_risk_rows:
-        return "## 🔺 Análisis Multivariado\n\nNo se detectaron zonas con riesgo compuesto significativo.\n"
+        return "## ðŸ”º AnÃ¡lisis Multivariado\n\nNo se detectaron zonas con riesgo compuesto significativo.\n"
 
     df_risk = pd.DataFrame(all_risk_rows)
     n_zones_risk = df_risk["Zona"].nunique()
     worst_z = df_risk.loc[df_risk["# Dimensiones"].idxmax()]
 
     facts = (
-        f"- **Zonas con riesgo compuesto** (2+ métricas en cuartil peligroso): {n_zones_risk}\n"
-        f"- **Zona de mayor riesgo sistémico**: {worst_z['Zona']} ({worst_z['País']}) "
-        f"— {worst_z['# Dimensiones']} métricas comprometidas simultáneamente\n"
-        f"- **Clústers de riesgo detectados**: {df_risk['Clúster'].nunique()}\n"
+        f"- **Zonas con riesgo compuesto** (2+ mÃ©tricas en cuartil peligroso): {n_zones_risk}\n"
+        f"- **Zona de mayor riesgo sistÃ©mico**: {worst_z['Zona']} ({worst_z['PaÃ­s']}) "
+        f"â€” {worst_z['# Dimensiones']} mÃ©tricas comprometidas simultÃ¡neamente\n"
+        f"- **ClÃºsters de riesgo detectados**: {df_risk['ClÃºster'].nunique()}\n"
     )
 
-    table = "| Clúster de Riesgo | País | Ciudad | Zona | Métricas Comprometidas | # |\n"
+    table = "| ClÃºster de Riesgo | PaÃ­s | Ciudad | Zona | MÃ©tricas Comprometidas | # |\n"
     table += "|-------------------|------|--------|------|------------------------|:-:|\n"
     prev_cluster = None
     for _, r in df_risk.iterrows():
-        cluster_label = r["Clúster"] if r["Clúster"] != prev_cluster else "↳"
-        prev_cluster  = r["Clúster"]
-        table += (f"| {cluster_label} | {r['País']} | {r['Ciudad']} | {r['Zona']} "
-                  f"| {r['Métricas en Riesgo']} | {r['# Dimensiones']} |\n")
+        cluster_label = r["ClÃºster"] if r["ClÃºster"] != prev_cluster else "â†³"
+        prev_cluster  = r["ClÃºster"]
+        table += (f"| {cluster_label} | {r['PaÃ­s']} | {r['Ciudad']} | {r['Zona']} "
+                  f"| {r['MÃ©tricas en Riesgo']} | {r['# Dimensiones']} |\n")
 
     cluster_defs = "\n".join(f"- **{n}**: {d}" for n,ml,d in RISK_COMBOS)
 
     return (
-        "## 🔺 Análisis Multivariado — Zonas de Riesgo Sistémico\n\n"
+        "## ðŸ”º AnÃ¡lisis Multivariado â€” Zonas de Riesgo SistÃ©mico\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
-        "**Definición de clústers de riesgo:**\n"
+        "**DefiniciÃ³n de clÃºsters de riesgo:**\n"
         f"{cluster_defs}\n\n"
         f"{table}\n"
     )
@@ -723,7 +723,7 @@ def get_multivariate_risk_zones() -> str:
 @tool
 def get_correlations_insights() -> str:
     """
-    Correlaciones contemporáneas Y con rezago temporal (1-2 semanas).
+    Correlaciones contemporÃ¡neas Y con rezago temporal (1-2 semanas).
     Time-lagged: un bajo assortment en L3W puede impactar Orders en L0W.
     Calcula Pearson por zona a lo largo de las semanas disponibles.
     """
@@ -759,39 +759,39 @@ def get_correlations_insights() -> str:
     corr.columns.name = "MetB"
 
     pairs = corr.unstack().reset_index()
-    pairs.columns = ["Métrica A","Métrica B","Correlación"]
-    pairs = pairs[pairs["Métrica A"] < pairs["Métrica B"]].dropna()
-    pairs["Abs"] = pairs["Correlación"].abs()
+    pairs.columns = ["MÃ©trica A","MÃ©trica B","CorrelaciÃ³n"]
+    pairs = pairs[pairs["MÃ©trica A"] < pairs["MÃ©trica B"]].dropna()
+    pairs["Abs"] = pairs["CorrelaciÃ³n"].abs()
     strong = pairs[pairs["Abs"] > 0.45].sort_values("Abs", ascending=False).head(8)
 
     INTERP = {
         frozenset(["Lead Penetration","Non-Pro PTC > OP"]):
-            "Más tiendas habilitadas → mayor conversión de checkout para usuarios No Pro.",
+            "MÃ¡s tiendas habilitadas â†’ mayor conversiÃ³n de checkout para usuarios No Pro.",
         frozenset(["Pro Adoption","MLTV Top Verticals Adoption"]):
-            "Usuarios Pro adoptan más verticales, elevando el LTV y reduciendo el churn.",
+            "Usuarios Pro adoptan mÃ¡s verticales, elevando el LTV y reduciendo el churn.",
         frozenset(["Perfect Orders","Non-Pro PTC > OP"]):
-            "Mejor calidad operativa correlaciona con mayor intención de compra.",
+            "Mejor calidad operativa correlaciona con mayor intenciÃ³n de compra.",
         frozenset(["Gross Profit UE","Perfect Orders"]):
             "Operaciones sin defectos generan mayor eficiencia y margen por orden.",
         frozenset(["Turbo Adoption","Restaurants SS > ATC CVR"]):
-            "Zonas con adopción Turbo alta muestran mayor conversión en restaurantes.",
+            "Zonas con adopciÃ³n Turbo alta muestran mayor conversiÃ³n en restaurantes.",
         frozenset(["Restaurants Markdowns / GMV","Gross Profit UE"]):
             "Alto descuento relativo erosiona el margen: sacrificar GMV no recupera rentabilidad.",
         frozenset(["Retail SST > SS CVR","Restaurants SST > SS CVR"]):
             "UX competitiva en una vertical se traslada a la otra.",
         frozenset(["% PRO Users Who Breakeven","Pro Adoption"]):
-            "Más usuarios Pro = más que cubren el costo → modelo sostenible.",
+            "MÃ¡s usuarios Pro = mÃ¡s que cubren el costo â†’ modelo sostenible.",
         frozenset(["% Restaurants Sessions With Optimal Assortment","Restaurants SS > ATC CVR"]):
-            "Mejor surtido → más conversión en tienda.",
+            "Mejor surtido â†’ mÃ¡s conversiÃ³n en tienda.",
     }
 
     LAG_PAIRS = [
-        ("% Restaurants Sessions With Optimal Assortment", "Restaurants SS > ATC CVR", "Assortment bajo en L2W impacta conversión en L0W"),
-        ("% Restaurants Sessions With Optimal Assortment", "Non-Pro PTC > OP", "Bajo surtido rezaga la conversión final del funnel"),
-        ("Perfect Orders", "Pro Adoption", "Mala calidad operativa rezaga la adopción Pro"),
+        ("% Restaurants Sessions With Optimal Assortment", "Restaurants SS > ATC CVR", "Assortment bajo en L2W impacta conversiÃ³n en L0W"),
+        ("% Restaurants Sessions With Optimal Assortment", "Non-Pro PTC > OP", "Bajo surtido rezaga la conversiÃ³n final del funnel"),
+        ("Perfect Orders", "Pro Adoption", "Mala calidad operativa rezaga la adopciÃ³n Pro"),
         ("Lead Penetration", "Gross Profit UE", "Menos tiendas habilitadas rezaga el margen por orden"),
-        ("Restaurants Markdowns / GMV", "Gross Profit UE", "Descuentos excesivos rezagan la erosión de margen"),
-        ("% Restaurants Sessions With Optimal Assortment", "Orders", "Bajo assortment rezaga caída en volumen de órdenes"),
+        ("Restaurants Markdowns / GMV", "Gross Profit UE", "Descuentos excesivos rezagan la erosiÃ³n de margen"),
+        ("% Restaurants Sessions With Optimal Assortment", "Orders", "Bajo assortment rezaga caÃ­da en volumen de Ã³rdenes"),
     ]
 
     lag_results = []
@@ -808,45 +808,45 @@ def get_correlations_insights() -> str:
                 lag_results.append({
                     "Leading": met_lead, "Lagging": met_lag,
                     "Lag": f"{lag}W", "r": r_val,
-                    "Interpretación": description
+                    "InterpretaciÃ³n": description
                 })
                 break
 
     n_str = len(strong)
-    top_pair = (f"{strong.iloc[0]['Métrica A']} ↔ {strong.iloc[0]['Métrica B']}"
-                f" (r={strong.iloc[0]['Correlación']:.2f})") if not strong.empty else "N/A"
+    top_pair = (f"{strong.iloc[0]['MÃ©trica A']} â†” {strong.iloc[0]['MÃ©trica B']}"
+                f" (r={strong.iloc[0]['CorrelaciÃ³n']:.2f})") if not strong.empty else "N/A"
 
     facts = (
-        f"- **Correlaciones contemporáneas fuertes** (|r|>0.45): {n_str} pares\n"
-        f"- **Correlación más intensa**: {top_pair}\n"
+        f"- **Correlaciones contemporÃ¡neas fuertes** (|r|>0.45): {n_str} pares\n"
+        f"- **CorrelaciÃ³n mÃ¡s intensa**: {top_pair}\n"
         f"- **Correlaciones con rezago temporal**: {len(lag_results)} pares detectados (early warnings)\n"
     )
 
-    table = "| Métrica A | Métrica B | Correlación | Dirección | Implicación de Negocio |\n"
+    table = "| MÃ©trica A | MÃ©trica B | CorrelaciÃ³n | DirecciÃ³n | ImplicaciÃ³n de Negocio |\n"
     table += "|-----------|-----------|:-----------:|:---------:|------------------------|\n"
     for _, r in strong.iterrows():
-        tipo = "📈 Directa" if r["Correlación"] > 0 else "📉 Inversa"
-        interp = INTERP.get(frozenset([r["Métrica A"],r["Métrica B"]]),
-                            "Relación estadística identificada en los datos.")
-        table += f"| {r['Métrica A']} | {r['Métrica B']} | {r['Correlación']:.2f} | {tipo} | {interp} |\n"
+        tipo = "ðŸ“ˆ Directa" if r["CorrelaciÃ³n"] > 0 else "ðŸ“‰ Inversa"
+        interp = INTERP.get(frozenset([r["MÃ©trica A"],r["MÃ©trica B"]]),
+                            "RelaciÃ³n estadÃ­stica identificada en los datos.")
+        table += f"| {r['MÃ©trica A']} | {r['MÃ©trica B']} | {r['CorrelaciÃ³n']:.2f} | {tipo} | {interp} |\n"
 
     lag_table = ""
     if lag_results:
         lag_table = (
-            "\n### ⏱️ Early Warnings — Correlaciones con Rezago Temporal\n"
-            "| Indicador Líder | Indicador Rezagado | Lag | r | Interpretación |\n"
+            "\n### â±ï¸ Early Warnings â€” Correlaciones con Rezago Temporal\n"
+            "| Indicador LÃ­der | Indicador Rezagado | Lag | r | InterpretaciÃ³n |\n"
             "|-----------------|--------------------:|:---:|:---:|----------------|\n"
         )
         for lr in lag_results:
-            lag_table += f"| {lr['Leading']} | {lr['Lagging']} | {lr['Lag']} | {lr['r']:.2f} | {lr['Interpretación']} |\n"
+            lag_table += f"| {lr['Leading']} | {lr['Lagging']} | {lr['Lag']} | {lr['r']:.2f} | {lr['InterpretaciÃ³n']} |\n"
 
     return (
-        "## 🔗 Correlaciones y Patrones Sistémicos\n\n"
+        "## ðŸ”— Correlaciones y Patrones SistÃ©micos\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
         f"{lag_table}\n"
-        "_Contemporáneas: zona × métrica usando L0W. "
+        "_ContemporÃ¡neas: zona Ã— mÃ©trica usando L0W. "
         "Rezagadas: leading indicator LnW vs lagging indicator L0W._\n"
     )
 
@@ -854,9 +854,9 @@ def get_correlations_insights() -> str:
 @tool
 def get_benchmarking_insights() -> str:
     """
-    Benchmarking con Z-score > 1.5σ. Agrupa zonas por COUNTRY + CITY + ZONE_TYPE
-    + ZONE_PRIORITIZATION. Solo marca zonas a > 1.5 desviaciones estándar de su grupo.
-    EDGE CASE resuelto: nunca compara Wealthy con Non Wealthy ni zonas con priorización distinta.
+    Benchmarking con Z-score > 1.5Ïƒ. Agrupa zonas por COUNTRY + CITY + ZONE_TYPE
+    + ZONE_PRIORITIZATION. Solo marca zonas a > 1.5 desviaciones estÃ¡ndar de su grupo.
+    EDGE CASE resuelto: nunca compara Wealthy con Non Wealthy ni zonas con priorizaciÃ³n distinta.
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -879,33 +879,33 @@ def get_benchmarking_insights() -> str:
     outliers = outliers.sort_values(["ORDERS_L0W", "Z_ABS"], ascending=[False, False]).head(20)
 
     if outliers.empty:
-        return "## ⚖️ Benchmarking Divergente\n\nSin zonas significativamente divergentes de su grupo.\n"
+        return "## âš–ï¸ Benchmarking Divergente\n\nSin zonas significativamente divergentes de su grupo.\n"
 
     n_out = len(outliers); nz_out = outliers["ZONE"].nunique()
     worst = outliers.iloc[0]
 
     facts = (
-        f"- **Zonas divergentes** (Z-score < -1.5σ vs su grupo): {n_out} en {nz_out} zonas\n"
-        f"- **Agrupación**: COUNTRY + CITY + ZONE_TYPE + ZONE_PRIORITIZATION (comparación justa)\n"
-        f"- **Contexto Narrativo Obligatorio**: NUNCA menciones un dato aislado. Explica la brecha citando el valor de la zona vs la columna 'Media Grupo'. Ejemplo: 'cayó a {worst['Z_SIGNED']:.1f}σ, reportando {_n(worst[L0])} frente a una media esperada de {_n(worst['GRP_MEAN'])}'.\n"
+        f"- **Zonas divergentes** (Z-score < -1.5Ïƒ vs su grupo): {n_out} en {nz_out} zonas\n"
+        f"- **AgrupaciÃ³n**: COUNTRY + CITY + ZONE_TYPE + ZONE_PRIORITIZATION (comparaciÃ³n justa)\n"
+        f"- **Contexto Narrativo Obligatorio**: NUNCA menciones un dato aislado. Explica la brecha citando el valor de la zona vs la columna 'Media Grupo'. Ejemplo: 'cayÃ³ a {worst['Z_SIGNED']:.1f}Ïƒ, reportando {_n(worst[L0])} frente a una media esperada de {_n(worst['GRP_MEAN'])}'.\n"
     )
 
-    table = "| País | Ciudad | Zona | Tipo | Prio | Métrica | Valor | Media Grupo | Z-score |\n"
+    table = "| PaÃ­s | Ciudad | Zona | Tipo | Prio | MÃ©trica | Valor | Media Grupo | Z-score |\n"
     table += "|------|--------|------|------|:----:|---------|:-----:|:-----------:|:-------:|\n"
     for _, r in outliers.iterrows():
-        z_str = f"🔴 {r['Z_SIGNED']:.1f}σ" if r["Z_SIGNED"] < -2.0 else f"{r['Z_SIGNED']:.1f}σ"
+        z_str = f"ðŸ”´ {r['Z_SIGNED']:.1f}Ïƒ" if r["Z_SIGNED"] < -2.0 else f"{r['Z_SIGNED']:.1f}Ïƒ"
         table += (f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} "
-                  f"| {r.get('ZONE_TYPE', '—')} | {r.get('ZONE_PRIORITIZATION', '—')} "
+                  f"| {r.get('ZONE_TYPE', 'â€”')} | {r.get('ZONE_PRIORITIZATION', 'â€”')} "
                   f"| {r['METRIC']} "
                   f"| {_n(r[L0])} | {_n(r['GRP_MEAN'])} | {z_str} |\n")
 
     return (
-        "## ⚖️ Benchmarking Divergente — Zonas Fuera de Rango vs Pares\n\n"
+        "## âš–ï¸ Benchmarking Divergente â€” Zonas Fuera de Rango vs Pares\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
-        "_Cluster: mismo País × Ciudad × Tipo × Priorización. "
-        "Solo zonas con ≥3 pares. Z < -1.5σ = significativamente peor que su grupo._\n"
+        "_Cluster: mismo PaÃ­s Ã— Ciudad Ã— Tipo Ã— PriorizaciÃ³n. "
+        "Solo zonas con â‰¥3 pares. Z < -1.5Ïƒ = significativamente peor que su grupo._\n"
     )
 
 
@@ -948,7 +948,7 @@ def get_opportunities_insights() -> str:
     opp = opp.sort_values(["ORDERS_L0W", "SEG_GAP"], ascending=[False, False]).head(20)
 
     if opp.empty:
-        return "## 🚀 Oportunidades\n\nSin oportunidades criticas detectadas.\n"
+        return "## ðŸš€ Oportunidades\n\nSin oportunidades criticas detectadas.\n"
 
     n_opp = len(opp); nz_opp = opp["ZONE"].nunique()
     top_opp = opp.iloc[0]
@@ -957,19 +957,19 @@ def get_opportunities_insights() -> str:
     facts = (
         f"- **Oportunidades detectadas** (zonas prioritarias bajo P40 en su pais): {n_opp} en {nz_opp} zonas\n"
         f"- **De esas, High Priority**: {hp_opp} zonas con mayor urgencia estrategica\n"
-        f"- **Contexto Narrativo Obligatorio**: Explica la oportunidad usando la 'Brecha Segmento' para que el negocio sepa cuánto debe mejorar (ej. para llegar a {_n(top_opp['SEG_MEDIAN'])} en zonas similares).\n"
+        f"- **Contexto Narrativo Obligatorio**: Explica la oportunidad usando la 'Brecha Segmento' para que el negocio sepa cuÃ¡nto debe mejorar (ej. para llegar a {_n(top_opp['SEG_MEDIAN'])} en zonas similares).\n"
     )
 
     table = "| Pais | Ciudad | Zona | Tipo | Priorizacion | Metrica | Valor Actual | Mediana Segmento | Brecha Segmento | Percentil |\n"
     table += "|------|--------|------|------|:------------:|---------|:------------:|:----------------:|:---------------:|:---------:|\n"
     for _, r in opp.iterrows():
         table += (f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} "
-                  f"| {r.get('ZONE_TYPE', '—')} | {r.get('ZONE_PRIORITIZATION', '—')} "
+                  f"| {r.get('ZONE_TYPE', 'â€”')} | {r.get('ZONE_PRIORITIZATION', 'â€”')} "
                   f"| {r['METRIC']} "
                   f"| {_n(r[L0])} | {_n(r['SEG_MEDIAN'])} | {_n(r['SEG_GAP'])} | P{r['PTILE']:.0f} |\n")
 
     return (
-        "## 🚀 Oportunidades de Alto Impacto Estrategico\n\n"
+        "## ðŸš€ Oportunidades de Alto Impacto Estrategico\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
         f"{table}\n"
@@ -981,12 +981,12 @@ def get_opportunities_insights() -> str:
 @tool
 def get_investment_efficiency_insights() -> str:
     """
-    A. Eficiencia de Inversión (Burn ROI vs. Growth)
-    Cruza inversión promocional con crecimiento real y rentabilidad.
+    A. Eficiencia de InversiÃ³n (Burn ROI vs. Growth)
+    Cruza inversiÃ³n promocional con crecimiento real y rentabilidad.
     Detecta zonas donde Markdowns suben >15%, Orders se estancan/caen, y Gross Profit UE cae a negativo.
     """
     if 'df_orders' not in globals() or df_merged.empty or not all([L0, L3]):
-        return "Error: datos de órdenes o semanas históricas no disponibles."
+        return "Error: datos de Ã³rdenes o semanas histÃ³ricas no disponibles."
         
     df = _prep()
     m_df = df[df["METRIC"].isin(["Restaurants Markdowns / GMV", "Gross Profit UE"])].copy()
@@ -997,7 +997,7 @@ def get_investment_efficiency_insights() -> str:
     
     req = [f"Restaurants Markdowns / GMV_{L0}", f"Restaurants Markdowns / GMV_{L3}", f"Gross Profit UE_{L0}"]
     if not all(r in pivot.columns for r in req):
-        return "## 💸 Eficiencia de Inversión\n\nFaltan métricas de rentabilidad."
+        return "## ðŸ’¸ Eficiencia de InversiÃ³n\n\nFaltan mÃ©tricas de rentabilidad."
         
     ord_L0 = L0.replace("_ROLL", "")
     ord_L3 = L3.replace("_ROLL", "")
@@ -1016,24 +1016,24 @@ def get_investment_efficiency_insights() -> str:
     alarms = alarms.sort_values(f"Orders_{L0}", ascending=False).head(15)
     
     if alarms.empty:
-        return "## 💸 Eficiencia de Inversión (Burn ROI vs. Growth)\n\nNo se detectaron zonas quemando dinero sin crecimiento.\n"
+        return "## ðŸ’¸ Eficiencia de InversiÃ³n (Burn ROI vs. Growth)\n\nNo se detectaron zonas quemando dinero sin crecimiento.\n"
         
     facts = (
         f"- **Zonas con alerta de Burn ROI (Dinero Quemado)**: {len(alarms)} zonas.\n"
-        f"- **Contexto Narrativo**: Destaca siempre la magnitud del aumento de Markdowns frente a la caída o estancamiento de Orders y Profit negativo.\n"
+        f"- **Contexto Narrativo**: Destaca siempre la magnitud del aumento de Markdowns frente a la caÃ­da o estancamiento de Orders y Profit negativo.\n"
     )
     
-    table = "| País | Ciudad | Zona | Markdowns L3W → L0W | Crecimiento Órdenes | Profit UE L0W |\n"
+    table = "| PaÃ­s | Ciudad | Zona | Markdowns L3W â†’ L0W | Crecimiento Ã“rdenes | Profit UE L0W |\n"
     table += "|------|--------|------|---------------------|---------------------|---------------|\n"
     for _, r in alarms.iterrows():
         mkdn0 = r[f'Restaurants Markdowns / GMV_{L0}'] * 100
         mkdn3 = r[f'Restaurants Markdowns / GMV_{L3}'] * 100
-        table += f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} | {mkdn3:.1f}% → {mkdn0:.1f}% | 🔴 {r['Ord_Growth']*100:+.1f}% | 🔴 {r[f'Gross Profit UE_{L0}']:.2f} |\n"
+        table += f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} | {mkdn3:.1f}% â†’ {mkdn0:.1f}% | ðŸ”´ {r['Ord_Growth']*100:+.1f}% | ðŸ”´ {r[f'Gross Profit UE_{L0}']:.2f} |\n"
         
     return (
-        "## 💸 Eficiencia de Inversión (Burn ROI vs. Growth)\n\n"
-        "**Alerta de Dinero Quemado**: Zonas donde la inversión promocional subió (>15%), "
-        "pero las órdenes se estancaron y el margen cayó a negativo. Sugerencia: pausar campañas de descuento y revisar surtido.\n\n"
+        "## ðŸ’¸ Eficiencia de InversiÃ³n (Burn ROI vs. Growth)\n\n"
+        "**Alerta de Dinero Quemado**: Zonas donde la inversiÃ³n promocional subiÃ³ (>15%), "
+        "pero las Ã³rdenes se estancaron y el margen cayÃ³ a negativo. Sugerencia: pausar campaÃ±as de descuento y revisar surtido.\n\n"
         f"{facts}\n"
         f"{table}\n"
     )
@@ -1041,9 +1041,9 @@ def get_investment_efficiency_insights() -> str:
 @tool
 def get_bottleneck_diagnostics() -> str:
     """
-    B. Diagnóstico de Cuellos de Botella (Funnel Drop-offs).
-    Compara las métricas de conversión como una cascada frente a la media de la ciudad,
-    identificando la fuga de conversión principal en cada zona prioritaria.
+    B. DiagnÃ³stico de Cuellos de Botella (Funnel Drop-offs).
+    Compara las mÃ©tricas de conversiÃ³n como una cascada frente a la media de la ciudad,
+    identificando la fuga de conversiÃ³n principal en cada zona prioritaria.
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -1064,22 +1064,22 @@ def get_bottleneck_diagnostics() -> str:
     worst_bottleneck = worst_bottleneck[pri].sort_values(["ORDERS_L0W", "GAP_TO_CITY"], ascending=[False, True]).head(15)
     
     if worst_bottleneck.empty:
-        return "## 🔍 Diagnóstico de Cuellos de Botella (Funnel Drop-offs)\n\nNo se detectaron fugas severas de conversión vs el promedio de la ciudad en zonas prioritarias.\n"
+        return "## ðŸ” DiagnÃ³stico de Cuellos de Botella (Funnel Drop-offs)\n\nNo se detectaron fugas severas de conversiÃ³n vs el promedio de la ciudad en zonas prioritarias.\n"
         
     facts = (
-        f"- **Zonas prioritarias con fuga severa de conversión**: {len(worst_bottleneck)} analizadas.\n"
+        f"- **Zonas prioritarias con fuga severa de conversiÃ³n**: {len(worst_bottleneck)} analizadas.\n"
         f"- **Contexto Narrativo Obligatorio**: Compara siempre el 'CVR L0W' de la zona contra la 'Media Ciudad' para ilustrar la gravedad del cuello de botella.\n"
     )
     
-    table = "| País | Ciudad | Zona | Etapa del Funnel Rota | CVR L0W | Media Ciudad | Brecha |\n"
+    table = "| PaÃ­s | Ciudad | Zona | Etapa del Funnel Rota | CVR L0W | Media Ciudad | Brecha |\n"
     table += "|------|--------|------|-----------------------|---------|--------------|--------|\n"
     for _, r in worst_bottleneck.iterrows():
-        table += f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} | **{r['METRIC']}** | {r[L0]*100:.1f}% | {r['CITY_AVG']*100:.1f}% | 🔴 {r['GAP_TO_CITY']*100:.1f}% |\n"
+        table += f"| {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} | **{r['METRIC']}** | {r[L0]*100:.1f}% | {r['CITY_AVG']*100:.1f}% | ðŸ”´ {r['GAP_TO_CITY']*100:.1f}% |\n"
         
     return (
-        "## 🔍 Diagnóstico de Cuellos de Botella (Funnel Drop-offs)\n\n"
-        "**Fugas de Conversión**: El análisis lee el funnel en cascada (SST>SS → SS>ATC → PTC>OP) "
-        "y detecta exactamente en qué paso la zona se rompe severamente vs la ciudad.\n\n"
+        "## ðŸ” DiagnÃ³stico de Cuellos de Botella (Funnel Drop-offs)\n\n"
+        "**Fugas de ConversiÃ³n**: El anÃ¡lisis lee el funnel en cascada (SST>SS â†’ SS>ATC â†’ PTC>OP) "
+        "y detecta exactamente en quÃ© paso la zona se rompe severamente vs la ciudad.\n\n"
         f"{facts}\n"
         f"{table}\n"
     )
@@ -1087,9 +1087,9 @@ def get_bottleneck_diagnostics() -> str:
 @tool
 def get_monetization_gaps() -> str:
     """
-    C. Brechas de Monetización del Ecosistema (Cross-Sell & Loyalty Gaps).
-    Zonas con alta madurez (Top 25% Orders) pero baja penetración (Bottom 25%) 
-    en adopción de productos de alto margen/retención (Pro, Turbo, MLTV).
+    C. Brechas de MonetizaciÃ³n del Ecosistema (Cross-Sell & Loyalty Gaps).
+    Zonas con alta madurez (Top 25% Orders) pero baja penetraciÃ³n (Bottom 25%) 
+    en adopciÃ³n de productos de alto margen/retenciÃ³n (Pro, Turbo, MLTV).
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -1115,22 +1115,22 @@ def get_monetization_gaps() -> str:
     gaps = gaps.sort_values(["ORDERS_L0W", "GAP_PP"], ascending=[False, False]).head(15)
     
     if gaps.empty:
-        return "## 💎 Brechas de Monetización del Ecosistema\n\nNo se detectaron gaps de adopción en las zonas top volume.\n"
+        return "## ðŸ’Ž Brechas de MonetizaciÃ³n del Ecosistema\n\nNo se detectaron gaps de adopciÃ³n en las zonas top volume.\n"
         
     facts = (
         f"- **Oportunidades de Alto Margen detectadas**: {len(gaps)} en zonas maduras (Wealthy / Top Volume).\n"
         f"- **Contexto Narrativo Obligatorio**: Al recomendar acciones, resalta el gap contra la 'Media Ciudad' (ej. cerrando el gap de {gaps.iloc[0]['GAP_PP']*100:.1f} pp).\n"
     )
     
-    table = "| Ciudad | Zona | Vol. Órdenes | Producto Subpenitrado | Adopción L0W | Media Ciudad | Oportunidad |\n"
+    table = "| Ciudad | Zona | Vol. Ã“rdenes | Producto Subpenitrado | AdopciÃ³n L0W | Media Ciudad | Oportunidad |\n"
     table += "|--------|------|--------------|-----------------------|--------------|--------------|-------------|\n"
     for _, r in gaps.iterrows():
-        table += f"| {r['CITY']} | {r['ZONE']} | {int(r['ORDERS_L0W'])} | **{r['METRIC']}** | {r[L0]*100:.1f}% | {r['CITY_MEAN']*100:.1f}% | 🟢 +{r['GAP_PP']*100:.1f} pp |\n"
+        table += f"| {r['CITY']} | {r['ZONE']} | {int(r['ORDERS_L0W'])} | **{r['METRIC']}** | {r[L0]*100:.1f}% | {r['CITY_MEAN']*100:.1f}% | ðŸŸ¢ +{r['GAP_PP']*100:.1f} pp |\n"
         
     return (
-        "## 💎 Brechas de Monetización del Ecosistema (Cross-Sell & Loyalty Gaps)\n\n"
-        "**Oportunidad de Oro ('Low hanging fruit')**: Zonas que generan alto volumen de órdenes "
-        "pero sub-indexan fuertemente en retención o cross-sell (Pro, Turbo, MLTV). Ideales para marketing focalizado.\n\n"
+        "## ðŸ’Ž Brechas de MonetizaciÃ³n del Ecosistema (Cross-Sell & Loyalty Gaps)\n\n"
+        "**Oportunidad de Oro ('Low hanging fruit')**: Zonas que generan alto volumen de Ã³rdenes "
+        "pero sub-indexan fuertemente en retenciÃ³n o cross-sell (Pro, Turbo, MLTV). Ideales para marketing focalizado.\n\n"
         f"{facts}\n"
         f"{table}\n"
     )
@@ -1138,8 +1138,8 @@ def get_monetization_gaps() -> str:
 @tool
 def get_top_bottom_zones() -> str:
     """
-    Ranking de zonas por score compuesto (0-100): promedio de métricas normalizadas
-    por país, ajustadas por polaridad. Top 5 mejores y peores zonas de toda la red.
+    Ranking de zonas por score compuesto (0-100): promedio de mÃ©tricas normalizadas
+    por paÃ­s, ajustadas por polaridad. Top 5 mejores y peores zonas de toda la red.
     """
     if df_merged.empty or L0 is None:
         return "Error: datos no disponibles."
@@ -1169,7 +1169,7 @@ def get_top_bottom_zones() -> str:
             .groupby(["COUNTRY","CITY","ZONE"])
             .first()
             .reset_index()[["COUNTRY","CITY","ZONE","METRIC"]]
-            .rename(columns={"METRIC":"MÉTRICA_DÉBIL"}))
+            .rename(columns={"METRIC":"MÃ‰TRICA_DÃ‰BIL"}))
 
     top5 = scores.nlargest(5,"SCORE").merge(weak, on=["COUNTRY","CITY","ZONE"], how="left")
     bot5 = scores.nsmallest(5,"SCORE").merge(weak, on=["COUNTRY","CITY","ZONE"], how="left")
@@ -1177,27 +1177,27 @@ def get_top_bottom_zones() -> str:
     avg_score = scores["SCORE"].mean()
     gap = top5.iloc[0]["SCORE"] - bot5.iloc[0]["SCORE"]
     facts = (
-        f"- **Zonas rankeadas**: {len(scores)} (con ≥3 métricas disponibles)\n"
+        f"- **Zonas rankeadas**: {len(scores)} (con â‰¥3 mÃ©tricas disponibles)\n"
         f"- **Score medio de la red**: {avg_score:.1f}/100\n"
         f"- **Brecha top/bottom**: {gap:.1f} puntos de score compuesto\n"
-        f"- **Zona #1**: {top5.iloc[0]['ZONE']} ({top5.iloc[0]['COUNTRY']}) — Score {top5.iloc[0]['SCORE']:.1f}\n"
-        f"- **Zona de mayor riesgo**: {bot5.iloc[0]['ZONE']} ({bot5.iloc[0]['COUNTRY']}) — Score {bot5.iloc[0]['SCORE']:.1f}, métrica débil: {bot5.iloc[0].get('MÉTRICA_DÉBIL','—')}\n"
+        f"- **Zona #1**: {top5.iloc[0]['ZONE']} ({top5.iloc[0]['COUNTRY']}) â€” Score {top5.iloc[0]['SCORE']:.1f}\n"
+        f"- **Zona de mayor riesgo**: {bot5.iloc[0]['ZONE']} ({bot5.iloc[0]['COUNTRY']}) â€” Score {bot5.iloc[0]['SCORE']:.1f}, mÃ©trica dÃ©bil: {bot5.iloc[0].get('MÃ‰TRICA_DÃ‰BIL','â€”')}\n"
     )
 
     def _tbl(src, ico, title):
         t  = f"\n### {ico} {title}\n"
-        t += "| # | País | Ciudad | Zona | Score | Órdenes L0W | Métrica más Débil |\n"
+        t += "| # | PaÃ­s | Ciudad | Zona | Score | Ã“rdenes L0W | MÃ©trica mÃ¡s DÃ©bil |\n"
         t += "|:-:|------|--------|------|:-----:|:-----------:|-------------------|\n"
         for i, (_, r) in enumerate(src.iterrows(), 1):
             t += (f"| {i} | {r['COUNTRY']} | {r['CITY']} | {r['ZONE']} "
-                  f"| {r['SCORE']:.1f} | {int(r['ORDERS_L0W']):,} | {r.get('MÉTRICA_DÉBIL','—')} |\n")
+                  f"| {r['SCORE']:.1f} | {int(r['ORDERS_L0W']):,} | {r.get('MÃ‰TRICA_DÃ‰BIL','â€”')} |\n")
         return t
 
     return (
-        "## 🏆 Ranking de Zonas — Performance Compuesta\n\n"
+        "## ðŸ† Ranking de Zonas â€” Performance Compuesta\n\n"
         "**HECHOS CLAVE**:\n"
         f"{facts}\n"
-        + _tbl(top5, "🥇","Top 5 — Zonas de Mayor Excelencia Operativa")
-        + _tbl(bot5, "⚠️","Bottom 5 — Zonas de Mayor Riesgo Sistémico")
-        + "\n_Score 0-100 = promedio de métricas normalizadas por país, ajustadas por polaridad._\n"
+        + _tbl(top5, "ðŸ¥‡","Top 5 â€” Zonas de Mayor Excelencia Operativa")
+        + _tbl(bot5, "âš ï¸","Bottom 5 â€” Zonas de Mayor Riesgo SistÃ©mico")
+        + "\n_Score 0-100 = promedio de mÃ©tricas normalizadas por paÃ­s, ajustadas por polaridad._\n"
     )

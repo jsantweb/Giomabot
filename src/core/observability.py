@@ -15,7 +15,7 @@ def get_langfuse_handler(session_id: str = "", user_id: str = "anonymous") -> Ca
     handler = CallbackHandler()
     handler.session_id = session_id or None
     handler.user_id = user_id
-    handler.trace_name = "rappi-chat"
+    handler.trace_name = "gioma-chat"
     return handler
 
 
